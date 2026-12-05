@@ -1,0 +1,158 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Exact Lower Envelope, Four-Atom Rigidity, and Non-Stabilization of the Ingleton Region for Symmetric Binary Erasure Pairs"
+  description: >-
+    Complete, self-contained Lean 4 resolution of Conjectures 2 and 3 and the
+    two open stabilization problems of Section 9 in Laszlo Csirmaz and Elod P.
+    Csirmaz, "On the Structure and Geometry of the Ingleton Region for Pairs of
+    Random Variables" (arXiv:2612.04559v1, December 2, 2026), accompanied by an
+    AMS LaTeX paper in paper/arxiv_2612_04559.tex. Working in natural-logarithm
+    units over arbitrary finite auxiliary alphabets without any Markov
+    restriction, we establish: (1) the exact lower envelope z_{1/2}(F(beta),
+    F(alpha)) = G(alpha, beta) of the p = 1/2 symmetric binary erasure Ingleton
+    region W_{1/2} for all alpha, beta in [1/2, 1] and its attainment by the
+    explicit four-atom family when alpha * beta <= 1/2 (Conjecture 2), together
+    with strict coordinate-slice convexity and closedness and non-convexity of
+    W_{1/2}; (2) complete four-atom minimizer rigidity on alpha, beta in
+    (1/2, 1) with alpha * beta < 1/2 up to relabeling and base swap; (3) the
+    exact polyhedral stabilized region W*_{1/2}, strict non-stabilization
+    W_{1/2} != W*_{1/2} via an explicit two-copy witness (Conjecture 3), and
+    the unique global maximizer (log 2 / 2, log 2 / 2) of z_{1/2} - z*_{1/2}
+    with certified rational bounds; and (4) the universal stabilization
+    dichotomy W(Q) = W*(Q) <-> H(a) = 0 for all finite mutually deterministic
+    pairs Q (Section 9), the flat envelope on [0, r_p]^2 for p in (0, 1/4]
+    (Claim 6), and uniform strict non-stabilization closure(W_p) < W*_p with
+    midpoint gap > 3/1000 for all non-mutually-deterministic erasure pairs with
+    p in [497/1000, 1/2) as well as p = 1/2 (Section 9).
+  authors:
+    - "Shubham Milind Phal"
+    - "Gemini (Google DeepMind)"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Shubham Milind Phal"
+
+classification:
+  arxiv: ["cs.IT", "math.IT", "math.PR"]
+  msc2020: ["94A17", "94A15", "60A10", "90C26", "05B35"]
+
+sources:
+  - title: "Exact Lower Envelope, Four-Atom Rigidity, and Non-Stabilization of the Ingleton Region for Symmetric Binary Erasure Pairs"
+    authors:
+      - "Shubham Milind Phal"
+      - "Gemini (Google DeepMind)"
+    type: "original-proof"
+    location: "paper/arxiv_2612_04559.tex"
+    relationship: "other"
+    note: "Original complete resolution of Conjectures 2 and 3 (Section 7, pp. 24-25) and the mutually deterministic and non-mutually-deterministic stabilization problems (Section 9, p. 30) of Csirmaz and Csirmaz (arXiv:2612.04559v1, December 2, 2026), together with four-atom minimizer rigidity, unique stabilization-gap maximization, and Claim 6 for p in (0, 1/4]; formalized in Arxiv261204559.lean with AMS paper paper/arxiv_2612_04559.{tex,pdf}. Conjectures 1 and 4 of arXiv:2612.04559v1 (on the eight-bead necklace distribution) remain open."
+    license: "Apache-2.0"
+    author_endorsement: "participated"
+  - title: "On the Structure and Geometry of the Ingleton Region for Pairs of Random Variables"
+    authors:
+      - "Laszlo Csirmaz"
+      - "Elod P. Csirmaz"
+    id: "https://arxiv.org/abs/2612.04559"
+    type: "paper"
+    location: "https://arxiv.org/abs/2612.04559"
+    relationship: "background"
+    note: "Preprint arXiv:2612.04559v1 (submitted December 2, 2026, cs.IT) introducing the fixed-pair Ingleton region W(a, b) and stabilized Ingleton region W*(a, b), proving Claim 6 (p <= 1/4) and Claim 8 (W*_{1/2}), posing Conjecture 2 (exact lower envelope and four-atom attainment for W_{1/2}) and Conjecture 3 (W_{1/2} != W*_{1/2}) in Section 7, and posing in Section 9 the open problem of establishing W(a, b) != W*(a, b) and finding further non-stabilizing distributions."
+    license: "CC-BY-4.0"
+    author_endorsement: "not-contacted"
+
+status:
+  scope: >-
+    Complete, self-contained formalization in Arxiv261204559.lean (8,399 lines,
+    1 public Mathlib import, 27 public definitions, 9 exported theorems, and
+    299 private helper declarations) resolving Conjectures 2 and 3 and the
+    mutually deterministic and high-p non-mutually-deterministic stabilization
+    problems of Section 9 in arXiv:2612.04559v1 (proving all results of
+    Theorems 1.1 through 1.9 in paper/arxiv_2612_04559.tex) without sorry,
+    decide, native_decide, heartbeat overrides, or custom axioms; Conjectures 1
+    and 4 of arXiv:2612.04559v1 remain open and are outside the scope of this
+    formalization.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Gemini"]
+      framework: "Google DeepMind multi-agent proving harness"
+      tool_setup: "Gemini multi-agent system performing mathematical proof discovery, Lean 4 formalization, independent referee and comparator verification, and companion AMS LaTeX paper authoring."
+      cost:
+        wall_time: "approximately 180 minutes end-to-end"
+        spend_usd: "not tracked"
+        hardware: "cloud compute"
+      prompting_notes: "Problems sourced from arXiv:2612.04559v1 (Laszlo Csirmaz and Elod P. Csirmaz, December 2, 2026, Sections 7 and 9); formalized from first principles over finite joint probability mass functions, natural-logarithm Shannon entropy, mutual and conditional mutual information, arbitrary finite auxiliary types, and i.i.d. product closures without sorry, decide, native_decide, heartbeat overrides, or custom axioms, and audited independently."
+  spend_usd: "not tracked"
+  notes: "Human author directed problem selection, prior-art verification, and submission review; Gemini agents developed the multiplicative KKT row-scaling rank collapse, Stolarsky logarithmic-mean contraction, four-atom rigidity, zero-citation polyhedral stabilization, mutually deterministic dichotomy, and erasure-conditioned high-p transfer proofs, wrote Arxiv261204559.lean, and prepared paper/arxiv_2612_04559.tex."
+
+fidelity:
+  divergences: >-
+    None. Matching Section 2 (Definitions 1 and 2 and the stabilized region
+    definition) and Section 7 of arXiv:2612.04559v1, entropies use natural
+    logarithms with 0 * log 0 = 0, ingletonRegion Q is the exact set of triples
+    (I(a, b | c), I(a, b | d), I(c, d)) over all finite discrete auxiliary types
+    (gamma, delta) and joint PMFs with (a, b)-marginal Q (no Markov assumption),
+    stabilizedIngletonRegion Q is the topological closure of the union over
+    n >= 1 of (1/n) * W(Q^(otimes n)), symErasurePMF p, halfErasurePMF,
+    halfCoordMap, halfFourAtomPMF, and halfEnvelopeFormula reproduce the exact
+    formulas of Section 7, W_{1/2} is proved topologically closed, and strict
+    non-stabilization on p in [497/1000, 1/2] holds even after taking closure.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Shubham Milind Phal"
+  notes: "Verified via the Lean 4 kernel and official comparator across all 9 exported theorems (zero sorry, zero decide or native_decide, zero set_option or heartbeat overrides, standard axioms propext, Classical.choice, Quot.sound only), with independent checks against the live arXiv:2612.04559v1 preprint and 80-digit verification of all rational enclosures, numerical tables, bibliography entries, and companion AMS paper."
+
+alignment:
+  namespace: "Arxiv261204559"
+  statements:
+    - source: "Theorem 1.1 (paper/arxiv_2612_04559.tex)"
+      lean: "Arxiv261204559.halfCoordMap_and_surface_geometry"
+      module: "Arxiv261204559"
+      status: "proved"
+      note: "Continuity, strict monotonicity, strict concavity, and two-sided inverse of F : [1/2, 1] -> [0, log 2], together with continuity, symmetry, zero locus, boundary values, strict 1D slice convexity, and joint non-convexity of the half-erasure envelope surface f on [0, log 2]^2 (line 2343)."
+    - source: "Theorem 1.2 (paper/arxiv_2612_04559.tex); Conjecture 2 (arXiv:2612.04559v1, Section 7)"
+      lean: "Arxiv261204559.conjecture_two_half_erasure_envelope"
+      module: "Arxiv261204559"
+      status: "proved"
+      note: "Complete proof of Conjecture 2: for all alpha, beta in [1/2, 1], z_{1/2}(F(beta), F(alpha)) = G(alpha, beta), attained in W_{1/2} everywhere and realized by halfFourAtomPMF alpha beta whenever alpha * beta <= 1/2 (line 6304)."
+    - source: "Theorem 1.3 (paper/arxiv_2612_04559.tex)"
+      lean: "Arxiv261204559.half_erasure_four_atom_uniqueness"
+      module: "Arxiv261204559"
+      status: "proved"
+      note: "Four-atom minimizer rigidity on alpha, beta in (1/2, 1) with alpha * beta < 1/2: every reduced finite extension achieving (F(beta), F(alpha), G(alpha, beta)) has binary alphabets and agrees up to bijections with halfFourAtomPMF alpha beta or halfDualFourAtomPMF alpha beta (line 6365)."
+    - source: "Theorem 1.4 (paper/arxiv_2612_04559.tex)"
+      lean: "Arxiv261204559.half_erasure_ingleton_region_closed_nonconvex"
+      module: "Arxiv261204559"
+      status: "proved"
+      note: "Exact three-dimensional characterization of W_{1/2} as the epigraph of halfEnvelopeSurface over [0, log 2]^2, proving topological closedness and non-convexity of W_{1/2} (line 6411)."
+    - source: "Theorem 1.5 (paper/arxiv_2612_04559.tex); Claim 8 and Conjecture 3 (arXiv:2612.04559v1, Section 7)"
+      lean: "Arxiv261204559.stabilized_half_erasure_and_conjecture_three"
+      module: "Arxiv261204559"
+      status: "proved"
+      note: "Exact polyhedral stabilized region W*_{1/2} and lower envelope max(0, log 2 - x - y), strict inclusion W_{1/2} < W*_{1/2} and W_{1/2} != W*_{1/2} (Conjecture 3), and explicit n = 2 separation at (log 2 / 2, log 2 / 2, 0) (line 7102)."
+    - source: "Theorem 1.6 (paper/arxiv_2612_04559.tex)"
+      lean: "Arxiv261204559.half_erasure_stabilization_gap_unique_max"
+      module: "Arxiv261204559"
+      status: "proved"
+      note: "Unique global maximization of z_{1/2}(x, y) - z*_{1/2}(x, y) on [0, log 2]^2 at (log 2 / 2, log 2 / 2), with certified rational enclosures F^(-1)(log 2 / 2) in (6469/10000, 647/1000) and z_{1/2}(log 2 / 2, log 2 / 2) in (63/1000, 631/10000) (line 7546)."
+    - source: "Theorem 1.7 (paper/arxiv_2612_04559.tex); Section 9 (arXiv:2612.04559v1)"
+      lean: "Arxiv261204559.mutually_deterministic_stabilization_dichotomy"
+      module: "Arxiv261204559"
+      status: "proved"
+      note: "Exact polyhedral stabilized region W*(Q), dichotomy W(Q) = W*(Q) <-> H(a) = 0, and explicit anti-diagonal non-stabilization segment for every finite mutually deterministic joint distribution Q (line 7700)."
+    - source: "Theorem 1.8 (paper/arxiv_2612_04559.tex); Claim 6 (arXiv:2612.04559v1, Section 7)"
+      lean: "Arxiv261204559.sym_erasure_low_p_envelope"
+      module: "Arxiv261204559"
+      status: "proved"
+      note: "Self-contained proof that for all p in (0, 1/4], I(Q_p) = r_p, (0, 0, 0) lies in W_p, and z_p = z*_p = 0 across [0, r_p]^2 with W_p and W*_p agreeing on {x <= r_p, y <= r_p} (line 7787)."
+    - source: "Theorem 1.9 (paper/arxiv_2612_04559.tex); Section 9 (arXiv:2612.04559v1)"
+      lean: "Arxiv261204559.sym_erasure_high_p_non_stabilization"
+      module: "Arxiv261204559"
+      status: "proved"
+      note: "Uniform strict non-stabilization closure(W_p) < W*_p and W_p != W*_p for all p in [497/1000, 1/2] (non-mutually-deterministic for p < 1/2), with z*_p(r_p/2, r_p/2) = 0 and z_p(r_p/2, r_p/2) >= 2 p G(33/50, 33/50) - h(1 - 2 p) > 3/1000 (line 8302)."

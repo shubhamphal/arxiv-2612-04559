@@ -1,0 +1,1217 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{array,booktabs,longtable}
+\usepackage[expansion=false]{microtype}
+\usepackage[textwidth=6.1in,textheight=8.6in,centering]{geometry}
+\usepackage[hidelinks,hypertexnames=false]{hyperref}
+
+\raggedbottom
+\urlstyle{same}
+\allowdisplaybreaks
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\leandecl}[1]{\texttt{#1}}
+
+\title[Ingleton Region for Symmetric Binary Erasure Pairs]{Exact Lower Envelope, Four-Atom Rigidity, and Non-Stabilization of the Ingleton Region for Symmetric Binary Erasure Pairs}
+
+\author{Shubham Milind Phal}
+\author{Gemini (Google DeepMind)}
+
+\subjclass[2020]{Primary 94A17; Secondary 94A15, 60A10, 90C26, 05B35}
+\keywords{Ingleton inequality, Ingleton region, Shannon entropy, conditional mutual information, symmetric binary erasure distribution, non-Shannon information inequalities, common information, logarithmic mean contraction, stabilization, Lean 4 formalization}
+
+\begin{document}
+
+\begin{abstract}
+For a discrete pair of random variables $(a, b)$ with finite joint probability mass function $Q$, the Ingleton region $\mathcal{W}(a, b) \subseteq \mathbb{R}^3$ consists of all triples $(I(a, b \mid c), I(a, b \mid d), I(c, d))$ realized by finite random variables $(c, d)$ jointly distributed with $(a, b)$, and its stabilization $\mathcal{W}^*(a, b)$ is the closure of $\bigcup_{n \ge 1} n^{-1} \mathcal{W}(a^n, b^n)$ over independent copies $(a^n, b^n)$ of $(a, b)$, with natural-logarithm lower envelopes $z_Q(x, y)$ and $z^*_Q(x, y)$. This paper resolves four open problems on $\mathcal{W}(a, b)$ and $\mathcal{W}^*(a, b)$ posed by Laszlo Csirmaz and Elod P. Csirmaz for the symmetric binary erasure family $Q_p$ on $\{0, 1\}^2$, which assigns probability $0$ to $(0, 0)$, probability $p$ to $(1, 0)$ and $(0, 1)$, and probability $1 - 2 p$ to $(1, 1)$, as well as for general finite mutually deterministic pairs. First, at $p = 1 / 2$, using the strictly increasing concave bijection $F(t) = \eta(t - 1 / 2) + \eta(1 / 2) - \eta(t)$ from $[1 / 2, 1]$ onto $[0, \log 2]$ (where $\eta(u) = -u \log u$ and $h(u) = \eta(u) + \eta(1 - u)$), we prove Conjecture~2 in full: for all $\alpha, \beta \in [1 / 2, 1]$, the lower envelope $z_{1/2}(F(\beta), F(\alpha))$ equals $G(\alpha, \beta) = h(\alpha) + h(\beta) - (\eta(3 / 2 - \alpha - \beta) + \eta(\alpha - 1 / 2) + \eta(\beta - 1 / 2) + \eta(1 / 2))$ when $\alpha \beta \le 1 / 2$ and equals $0$ when $\alpha \beta > 1 / 2$, and every boundary point is attained in $\mathcal{W}_{1/2}$. Consequently $\mathcal{W}_{1/2}$ is the closed, non-convex epigraph of $f(x, y) = G(F^{-1}(y), F^{-1}(x))$ over $[0, \log 2]^2$, whose coordinate slices are strictly convex on their curved intervals. Second, on the strict curved domain $\alpha, \beta \in (1 / 2, 1)$ with $\alpha \beta < 1 / 2$, we prove four-atom rigidity: every reduced finite minimizer has binary auxiliary alphabets and agrees up to relabeling with the canonical four-atom distribution $W_{\alpha, \beta}$ or its $(0, 1) \leftrightarrow (1, 0)$ dual. Third, we establish Conjecture~3 together with the exact polyhedral stabilization $\mathcal{W}^*_{1/2} = \{(x, y, z) \in [0, \log 2]^2 \times \mathbb{R} : z \ge \max(0, \log 2 - x - y)\}$, proving $\mathcal{W}_{1/2} \subsetneq \mathcal{W}^*_{1/2}$ via the two-copy midpoint $((\log 2) / 2, (\log 2) / 2, 0) \in (1 / 2) \mathcal{W}(Q_{1/2}^2) \setminus \mathcal{W}_{1/2}$, and prove that $z_{1/2} - z^*_{1/2}$ attains its unique global maximum on $[0, \log 2]^2$ at $((\log 2) / 2, (\log 2) / 2)$ with $\alpha_* = F^{-1}((\log 2) / 2) \in (6469 / 10000, 647 / 1000)$ and $z_{1/2}((\log 2) / 2, (\log 2) / 2) \in (63 / 1000, 631 / 10000)$. Fourth, we prove the universal stabilization dichotomy $\mathcal{W}(Q) = \mathcal{W}^*(Q) \iff H(a) = 0$ for all finite mutually deterministic distributions $Q$, establish the flat envelope $z_p = z^*_p = 0$ on $[0, r_p]^2$ for $p \in (0, 1 / 4]$ where $r_p = I(Q_p)$, and prove uniform strict non-stabilization $\mathrm{cl}(\mathcal{W}_p) \subsetneq \mathcal{W}^*_p$ with $z_p(r_p / 2, r_p / 2) \ge 2 p G(33 / 50, 33 / 50) - h(1 - 2 p) > 3 / 1000 = 3 / 1000 + z^*_p(r_p / 2, r_p / 2)$ for every $p \in [497 / 1000, 1 / 2]$, supplying a continuum of genuinely non-mutually-deterministic pairs whose Ingleton regions fail to stabilize even after topological closure.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction and Main Results}
+
+\subsection{Background and problem statement}
+
+Given four finite discrete random variables $(a, b, c, d)$, the linear rank expression introduced by Ingleton \cite{Ing71} for representable matroids takes the information-theoretic form
+\begin{equation}
+\Delta_{c, d}(a, b) = I(a, b \mid c) + I(a, b \mid d) + I(c, d) - I(a, b). \tag{1.1}
+\end{equation}
+
+While $\Delta_{c, d}(a, b) \ge 0$ holds for ranks of linear subspaces and for normal polymatroids, it can fail for general Shannon-entropic vectors \cite{Mat99}, \cite{Stu21}. At the same time, the geometry of the four-variable entropic cone $\Gamma_4^*$ around the Ingleton hyperplane drives the discovery of non-Shannon-type information inequalities, beginning with Zhang and Yeung \cite{ZY97}, \cite{ZY98} and continuing with Makarychev, Makarychev, Romashchenko, and Vereshchagin \cite{MMRV02}, Mat\'u\v{s} \cite{Mat07}, Mat\'u\v{s} and Csirmaz \cite{MC16}, and quantitative stability bounds of Matveev and Romashchenko \cite{MR26}. When the base pair $(a, b)$ is held fixed and the auxiliary pair $(c, d)$ ranges over all finite discrete random variables jointly distributed with $(a, b)$ (without imposing any Markov chain constraint such as $c - a - b - d$), the tradeoffs among the three nonnegative quantities $I(a, b \mid c)$, $I(a, b \mid d)$, and $I(c, d)$ govern assisted and Wyner common information \cite{GW74}, \cite{PP14}, \cite{WW75}, \cite{Wyn75}. Notice in particular that at $(x, y) = (0, 0)$ one asks for the infimum of $I(c, d)$ over couplings satisfying $I(a, b \mid c) = I(a, b \mid d) = 0$, generalizing Wyner's single-variable common information $C(a, b) = \inf \{H(c) : I(a, b \mid c) = 0\}$ \cite{Wyn75} to pairs of conditionally decoupling auxiliaries, while for $x, y > 0$ one tracks the exact residual dependence between two partial explanations $c$ and $d$ of the correlation between $a$ and $b$, as in Prabhakaran and Prabhakaran \cite{PP14}, unlike Markov bottleneck models where $c - a - b - d$ is imposed in advance. In contrast to the unrestricted three-variable entropy cone $\Gamma_3$, whose non-closedness was established by Zhang and Yeung \cite{ZY97}, holding a binary mutually deterministic pair fixed forces strong compactness and rigidity properties that nevertheless break convexity.
+
+In a systematic investigation of this fixed-pair viewpoint, Laszlo Csirmaz and Elod P. Csirmaz \cite{CC26} defined the \emph{Ingleton region} $\mathcal{W}(a, b)$ and the \emph{stabilized Ingleton region} $\mathcal{W}^*(a, b)$ of a discrete pair $(a, b)$ as follows. Throughout this paper, matching \cite[Sec.~2, p.~3]{CC26}, all random variables have finite support, all logarithms are natural logarithms ($\log = \ln$, so entropies are measured in nats), and the single-term entropy function and binary entropy function are
+\begin{equation}
+\eta(u) = -u \log u \quad (\text{with } \eta(0) = 0), \qquad h(u) = \eta(u) + \eta(1 - u). \tag{1.2}
+\end{equation}
+
+For a finite joint distribution $Q$ on $\mathcal{A} \times \mathcal{B}$ (that is, $Q(a, b) \ge 0$ and $\sum_{a, b} Q(a, b) = 1$), a \emph{finite extension} of $Q$ is a joint probability mass function $P$ on $\mathcal{A} \times \mathcal{B} \times \allowbreak \mathcal{C} \times \mathcal{D}$, for finite nonempty sets $\mathcal{C}, \mathcal{D}$, satisfying $\sum_{c, d} P(a, b, c, d) = Q(a, b)$ for all $(a, b) \in \mathcal{A} \times \mathcal{B}$. Its \emph{Ingleton triple} is $\tau(P) = (I(a, b \mid c), I(a, b \mid d), I(c, d)) \in \mathbb{R}_{\ge 0}^3$, and the Ingleton region is \cite[Sec.~2, Def.~1, p.~6]{CC26}
+\begin{equation}
+\mathcal{W}(Q) = \{\tau(P) : P \text{ is a finite extension of } Q\} \subseteq \mathbb{R}_{\ge 0}^3. \tag{1.3}
+\end{equation}
+
+Writing $Q^{\otimes n}((a_1, \ldots, a_n), (b_1, \ldots, b_n)) = \prod_{k = 1}^n Q(a_k, b_k)$ for the $n$-fold independent-copy distribution $(a^n, b^n)$ on $\mathcal{A}^n \times \mathcal{B}^n$ and $s \cdot (x, y, z) = (s x, s y, s z)$, the stabilized Ingleton region is \cite[Sec.~2.3, p.~7]{CC26}
+\begin{equation}
+\mathcal{W}^*(Q) = \mathrm{cl}\Bigl(\bigcup_{n \ge 1} \frac{1}{n} \cdot \mathcal{W}(Q^{\otimes n})\Bigr). \tag{1.4}
+\end{equation}
+
+As shown in \cite[Sec.~2, Claims~3--4 and Thm.~1, pp.~6--8]{CC26}, $\mathcal{W}(Q)$ is upward closed in the third coordinate and symmetric under $(x, y, z) \mapsto (y, x, z)$, while $\mathcal{W}^*(Q)$ is closed and convex (by independent product additivity) and contains $\mathrm{cl}(\mathcal{W}(Q))$. Both regions are therefore governed by their lower envelopes
+\begin{equation}
+z_Q(x, y) = \inf \{z \in \mathbb{R} : (x, y, z) \in \mathcal{W}(Q)\}, \qquad
+z^*_Q(x, y) = \inf \{z \in \mathbb{R} : (x, y, z) \in \mathcal{W}^*(Q)\}. \tag{1.5}
+\end{equation}
+
+A central benchmark family in \cite[Sec.~7, pp.~22--25]{CC26} is the \emph{symmetric binary erasure pair} $Q_p$ on $\{0, 1\}^2$ with parameter $p \in (0, 1 / 2]$, defined by
+\begin{equation}
+Q_p(0, 0) = 0, \qquad Q_p(1, 0) = Q_p(0, 1) = p, \qquad Q_p(1, 1) = 1 - 2 p, \tag{1.6}
+\end{equation}
+
+whose mutual information is
+\begin{equation}
+r_p = I(Q_p) = 2 h(p) - h(2 p) - 2 p \log 2 = 2 \eta(1 - p) - \eta(1 - 2 p), \tag{1.7}
+\end{equation}
+
+with Ingleton region $\mathcal{W}_p = \mathcal{W}(Q_p)$, stabilization $\mathcal{W}^*_p = \mathcal{W}^*(Q_p)$, and lower envelopes $z_p = z_{Q_p}$ and $z^*_p = z^*_{Q_p}$. For $p \in (0, 1 / 4]$, Claim~6 of \cite[Sec.~7, p.~22]{CC26} observes that $(0, 0, 0) \in \mathcal{W}_p$ so that $z_p(x, y) = 0$ across $[0, r_p]^2$, whereas for $p \in (1 / 4, 1 / 2]$ one has $(0, 0, 0) \notin \mathcal{W}_p$ \cite[Sec.~7, Claim~7, p.~22]{CC26}. At the extreme endpoint $p = 1 / 2$, the distribution $Q_{1/2}$ is uniform on $\{(0, 1), (1, 0)\}$ with $r_{1/2} = \log 2$, and is mutually deterministic ($b = 1 - a$ almost surely), so $I(a, b \mid c) = H(a \mid c) \le \log 2$ and $I(a, b \mid d) = H(a \mid d) \le \log 2$. Based on numerical experiments and the four-atom binary family $W_{\alpha, \beta}$ on $\{0, 1\}^4$ defined for $\alpha, \beta \in [1 / 2, 1]$ with $\alpha \beta \le 1 / 2$ by
+\begin{equation}
+\begin{aligned}
+W_{\alpha, \beta}(0, 1, 0, 0) &= \frac{3}{2} - \alpha - \beta, &
+W_{\alpha, \beta}(0, 1, 0, 1) &= \alpha - \frac{1}{2}, \\
+W_{\alpha, \beta}(0, 1, 1, 0) &= \beta - \frac{1}{2}, &
+W_{\alpha, \beta}(1, 0, 1, 1) &= \frac{1}{2},
+\end{aligned} \tag{1.8}
+\end{equation}
+
+and $W_{\alpha, \beta} = 0$ on the remaining twelve elements of $\{0, 1\}^4$, Laszlo Csirmaz and Elod P. Csirmaz formulated two explicit conjectures \cite[Sec.~7, pp.~24--25]{CC26} and two structural stabilization problems \cite[Sec.~9, p.~30]{CC26}:
+\begin{enumerate}
+\item \textbf{Conjecture~2} \cite[Sec.~7, p.~24]{CC26}. Writing $F(t) = \eta(t - 1 / 2) + \eta(1 / 2) - \eta(t)$ for $t \in [1 / 2, 1]$, the lower envelope $z_{1/2}$ of $\mathcal{W}_{1/2}$ is given for all $\alpha, \beta \in [1 / 2, 1]$ by $z_{1/2}(F(\beta), F(\alpha)) = G(\alpha, \beta)$, where
+\[
+G(\alpha, \beta) = \begin{cases}
+h(\alpha) + h(\beta) - \bigl(\eta(\frac{3}{2} - \alpha - \beta) + \eta(\alpha - \frac{1}{2})
++ \eta(\beta - \frac{1}{2}) + \eta(\frac{1}{2})\bigr), & \alpha \beta \le \frac{1}{2}, \\
+0, & \alpha \beta > \frac{1}{2}.
+\end{cases} \tag{1.9}
+\]
+
+\item \textbf{Conjecture~3} \cite[Sec.~7, p.~25]{CC26} (paired with Claim~8 \cite[Sec.~7, p.~24]{CC26}). Establish rigorously that $\mathcal{W}_{1/2} \neq \mathcal{W}^*_{1/2}$, where $\mathcal{W}^*_{1/2}$ is the polyhedral region cut out over $[0, \log 2]^2$ by $z \ge \max(0, \log 2 - x - y)$.
+\item \textbf{Section~9(a)} \cite[Sec.~9, p.~30]{CC26}. Determine for arbitrary finite mutually deterministic pairs $(a, b)$ when $\mathcal{W}(a, b)$ coincides with its stabilization $\mathcal{W}^*(a, b)$, including pairs whose marginal cannot be decomposed into independent nondegenerate factors.
+\item \textbf{Section~9(b)} \cite[Sec.~9, p.~30]{CC26}. Decide whether strict non-stabilization $\mathcal{W}(a, b) \neq \mathcal{W}^*(a, b)$ (and indeed $\mathrm{cl}(\mathcal{W}(a, b)) \subsetneq \mathcal{W}^*(a, b)$) also occurs for genuinely non-mutually-deterministic pairs $(a, b)$ such as $Q_p$ with $p < 1 / 2$.
+\end{enumerate}
+
+\subsection{Summary of main results}
+
+We resolve all four problems unconditionally and complement them with a complete characterization of all equality cases of Conjecture~2, the exact unique global maximizer of the stabilization gap $z_{1/2} - z^*_{1/2}$ with certified rational bounds, and a self-contained proof of Claim~6 for $p \in (0, 1 / 4]$. Every definition and proof in this paper is completely self-contained from basic real analysis and has been formally verified in Lean 4 without unproved axioms.
+
+Let $F^{-1} : [0, \log 2] \to [1 / 2, 1]$ denote the inverse of $F$ on $[1 / 2, 1]$, explicitly $F^{-1}(x) = \inf \{t \in [1 / 2, 1] : x \le F(t)\}$, and define the Cartesian surface
+\begin{equation}
+f(x, y) = G\bigl(F^{-1}(y), F^{-1}(x)\bigr), \qquad (x, y) \in [0, \log 2]^2. \tag{1.10}
+\end{equation}
+
+Write $W^{\mathrm{dual}}_{\alpha, \beta}$ for the $(0, 1) \leftrightarrow (1, 0)$ dual of $W_{\alpha, \beta}$, assigning masses $3 / 2 - \alpha - \beta$, $\alpha - 1 / 2$, $\beta - 1 / 2$, and $1 / 2$ to $(1, 0, 0, 0)$, $(1, 0, 0, 1)$, $(1, 0, 1, 0)$, and $(0, 1, 1, 1)$, respectively, and $0$ elsewhere. Call a finite extension $P$ of $Q_{1/2}$ on $\{0, 1\}^2 \times \mathcal{C} \times \mathcal{D}$ \emph{reduced} if every $c \in \mathcal{C}$ and every $d \in \mathcal{D}$ has strictly positive marginal mass and the posterior maps $c \mapsto \Pr_P(a = 1 \mid c)$ and $d \mapsto \Pr_P(a = 1 \mid d)$ are injective (merging two auxiliary symbols with identical posteriors strictly preserves $H(a \mid c)$ and $H(a \mid d)$ and can only decrease $I(c, d)$ by data processing).
+
+\begin{theorem}[Coordinate bijection and differential geometry of $f$]
+The map $F : [1 / 2, 1] \to [0, \log 2]$ is continuous, strictly increasing, and strictly concave with $F(1 / 2) = 0$ and $F(1) = \log 2$, and $F^{-1} : [0, \log 2] \to [1 / 2, 1]$ is its continuous two-sided inverse. The surface $f$ is continuous and symmetric on $[0, \log 2]^2$, satisfies $f(x, y) \ge 0$ with $f(x, y) = 0 \iff F^{-1}(x) F^{-1}(y) \ge 1 / 2$, satisfies the affine axis identities $f(0, u) = f(u, 0) = \log 2 - u$ for all $u \in [0, \log 2]$, has strictly convex horizontal and vertical slices on $[0, F(1 / (2 F^{-1}(x)))]$ for every $x \in (0, \log 2)$, and is not jointly convex on $[0, \log 2]^2$.
+\end{theorem}
+
+\begin{theorem}[Resolution of Conjecture~2]
+For all $\alpha, \beta \in [1 / 2, 1]$,
+\begin{equation}
+z_{1/2}\bigl(F(\beta), F(\alpha)\bigr) = G(\alpha, \beta) \qquad \text{and} \qquad
+\bigl(F(\beta), F(\alpha), G(\alpha, \beta)\bigr) \in \mathcal{W}_{1/2}. \tag{1.11}
+\end{equation}
+Whenever $\alpha \beta \le 1 / 2$, the distribution $W_{\alpha, \beta}$ is a valid joint probability mass function on $\{0, 1\}^4$ with base marginal $Q_{1/2}$ and Ingleton triple $\tau(W_{\alpha, \beta}) = (F(\beta), F(\alpha), G(\alpha, \beta))$.
+\end{theorem}
+
+\begin{theorem}[Four-atom rigidity on the strict curved regime]
+Let $\alpha, \beta \in (1 / 2, 1)$ satisfy $\alpha \beta < 1 / 2$, and let $P$ be any reduced finite extension of $Q_{1/2}$ on $\{0, 1\}^2 \times \mathcal{C} \times \mathcal{D}$ with $\tau(P) = (F(\beta), F(\alpha), G(\alpha, \beta))$. Then $|\mathcal{C}| = |\mathcal{D}| = 2$, and there exist bijections $e_{\mathcal{C}} : \{0, 1\} \to \mathcal{C}$ and $e_{\mathcal{D}} : \{0, 1\} \to \mathcal{D}$ such that either $P(a, b, e_{\mathcal{C}}(i), e_{\mathcal{D}}(j)) = W_{\alpha, \beta}(a, b, i, j)$ for all $a, b, i, j \in \{0, 1\}$, or $P(a, b, e_{\mathcal{C}}(i), e_{\mathcal{D}}(j)) = W^{\mathrm{dual}}_{\alpha, \beta}(a, b, i, j)$ for all $a, b, i, j \in \{0, 1\}$.
+\end{theorem}
+
+\begin{theorem}[Exact three-dimensional half-erasure Ingleton region]
+We have
+\begin{equation}
+\mathcal{W}_{1/2} = \bigl\{(x, y, z) \in \mathbb{R}^3 :
+x \in [0, \log 2],\; y \in [0, \log 2],\; z \ge f(x, y)\bigr\}. \tag{1.12}
+\end{equation}
+In particular, $\mathcal{W}_{1/2}$ is closed in $\mathbb{R}^3$ and is not convex.
+\end{theorem}
+
+\begin{theorem}[Stabilized half-erasure region and resolution of Conjecture~3]
+We have
+\begin{equation}
+\mathcal{W}^*_{1/2} = \bigl\{(x, y, z) \in \mathbb{R}^3 :
+x \in [0, \log 2],\; y \in [0, \log 2],\; z \ge \max(0, \log 2 - x - y)\bigr\}, \tag{1.13}
+\end{equation}
+so $z^*_{1/2}(x, y) = \max(0, \log 2 - x - y)$ on $[0, \log 2]^2$. Moreover, $\mathcal{W}_{1/2} \subsetneq \mathcal{W}^*_{1/2}$, and already at $n = 2$ independent copies the midpoint satisfies $((\log 2) / 2, (\log 2) / 2, 0) \in (1 / 2) \cdot \mathcal{W}(Q_{1/2}^{\otimes 2})$ while $((\log 2) / 2, (\log 2) / 2, 0) \notin \mathcal{W}_{1/2}$.
+\end{theorem}
+
+\begin{theorem}[Unique global maximum and rational enclosure of the stabilization gap]
+For all $(x, y) \in [0, \log 2]^2$, one has $z_{1/2}(x, y) - z^*_{1/2}(x, y) \ge 0$, with strict inequality
+\begin{equation}
+z_{1/2}(x, y) - z^*_{1/2}(x, y) <
+z_{1/2}\bigl(\frac{\log 2}{2}, \frac{\log 2}{2}\bigr)
+- z^*_{1/2}\bigl(\frac{\log 2}{2}, \frac{\log 2}{2}\bigr)
+= z_{1/2}\bigl(\frac{\log 2}{2}, \frac{\log 2}{2}\bigr) \tag{1.14}
+\end{equation}
+whenever $(x, y) \neq ((\log 2) / 2, (\log 2) / 2)$. Furthermore, writing $\alpha_* = F^{-1}((\log 2) / 2)$,
+\begin{equation}
+\frac{6469}{10000} < \alpha_* < \frac{647}{1000}, \qquad
+\frac{63}{1000} < z_{1/2}\bigl(\frac{\log 2}{2}, \frac{\log 2}{2}\bigr) < \frac{631}{10000}. \tag{1.15}
+\end{equation}
+\end{theorem}
+
+\emph{(To twelve decimals, $\alpha_* = 0.646907686670$ and $z_{1/2}((\log 2) / 2, (\log 2) / 2) = G(\alpha_*, \alpha_*) = 0.063020711938$ nats, which equals $0.090919668586$ bits.)}
+
+\begin{theorem}[Universal stabilization dichotomy for mutually deterministic pairs, resolving Section~9(a)]
+Let $Q$ be a joint probability mass function on $\mathcal{A} \times \mathcal{B}$ that is mutually deterministic, meaning that each $a \in \mathcal{A}$ has at most one $b \in \mathcal{B}$ with $Q(a, b) > 0$ and each $b \in \mathcal{B}$ has at most one $a \in \mathcal{A}$ with $Q(a, b) > 0$. Write $p_a(a) = \sum_b Q(a, b)$ and $H = H(p_a)$. Then
+\begin{equation}
+\mathcal{W}^*(Q) = \bigl\{(x, y, z) \in \mathbb{R}^3 :
+x \in [0, H],\; y \in [0, H],\; z \ge \max(0, H - x - y)\bigr\}, \tag{1.16}
+\end{equation}
+and $\mathcal{W}(Q) = \mathcal{W}^*(Q)$ if and only if $H = 0$. Whenever $H > 0$, the minimum positive atom $\pi_{\min} = \min \{p_a(a) : p_a(a) > 0\}$ lies in $(0, 1 / 2]$, and for every $y \in (0, -\pi_{\min} \log(1 - \pi_{\min}))$ one has $(H - y, y, 0) \in \mathcal{W}^*(Q) \setminus \mathcal{W}(Q)$.
+\end{theorem}
+
+\begin{theorem}[Flat low-parameter erasure envelope, Claim~6]
+For every $p \in (0, 1 / 4]$, the function $Q_p$ is a joint probability mass function with $I(Q_p) = r_p$, one has $(0, 0, 0) \in \mathcal{W}_p$, and $z_p(x, y) = z^*_p(x, y) = 0$ for all $(x, y) \in [0, r_p]^2$. Consequently,
+\begin{equation}
+\mathcal{W}_p \cap \{x \le r_p,\, y \le r_p\}
+= \mathcal{W}^*_p \cap \{x \le r_p,\, y \le r_p\}
+= [0, r_p] \times [0, r_p] \times [0, \infty). \tag{1.17}
+\end{equation}
+\end{theorem}
+
+\begin{theorem}[Uniform strict non-stabilization for non-mutually-deterministic erasure pairs, resolving Section~9(b)]
+For every $p \in [497 / 1000, 1 / 2]$, the distribution $Q_p$ is a joint probability mass function that is not mutually deterministic whenever $p < 1 / 2$, the midpoint satisfies $(r_p / 2, r_p / 2, 0) \in (1 / 2) \cdot \mathcal{W}(Q_p^{\otimes 2})$ and $z^*_p(r_p / 2, r_p / 2) = 0$, and the unstabilized lower envelope obeys the uniform positive lower bound
+\begin{equation}
+z_p\bigl(\frac{r_p}{2}, \frac{r_p}{2}\bigr)
+\ge 2 p\, G\bigl(\frac{33}{50}, \frac{33}{50}\bigr) - h(1 - 2 p)
+> \frac{3}{1000}. \tag{1.18}
+\end{equation}
+In particular, $\mathrm{cl}(\mathcal{W}_p) \subsetneq \mathcal{W}^*_p$ and $\mathcal{W}_p \neq \mathcal{W}^*_p$ for every $p \in [497 / 1000, 1 / 2]$.
+\end{theorem}
+
+Note that Theorem~1.2 trivially extends from finite to countably infinite discrete auxiliary variables $(c, d)$ with $I(c, d) < \infty$: grouping all symbols outside the first $K$ atoms of $\mathcal{C}$ and $\mathcal{D}$ into single tail symbols produces finite extensions $P_K$ whose triples $\tau(P_K)$ converge to $\tau(P)$ as $K \to \infty$, and continuity of $f$ passes $I(c_K, d_K) \ge f(H(a \mid c_K), H(a \mid d))$ to the limit. Notice also that for every $(x, y) \in [0, \log 2]^2$, Theorem~1.2 implies the classical Ingleton inequality $\Delta_{c, d}(a, b) = x + y + z - \log 2 \ge x + y + f(x, y) - \log 2 \ge 0$ for $Q_{1/2}$, with strict excess $z_{1/2}(x, y) - z^*_{1/2}(x, y) > 0$ along the entire open anti-diagonal segment $x + y = \log 2$, $x \in (0, \log 2)$.
+
+\subsection{Proof architecture and organization}
+
+The central difficulty in proving Conjecture~2 (Theorem~1.2) and four-atom rigidity (Theorem~1.3) is that the optimization problem
+\begin{equation}
+\inf_{P} \bigl\{I(c, d) : H(a \mid c) = x,\; H(a \mid d) = y\bigr\} \tag{1.19}
+\end{equation}
+
+is \emph{non-convex} both in the joint matrix $P$ (since $I(c, d)$ is convex in the marginal $W_{i j}$ while the equality constraints $H(a \mid c) = x$ and $H(a \mid d) = y$ are nonlinear concave level sets) and in the target parameters $(x, y)$ (since $f$ itself is non-convex), and the auxiliary alphabet sizes $M = |\mathcal{C}|$ and $N = |\mathcal{D}|$ are a priori unbounded. A direct Carath\'eodory reduction bounds $M$ and $N$ only independently if the other alphabet is already fixed, and even for $M = N = 3$ the multiplicative Karush--Kuhn--Tucker (KKT) equations admit genuine nontrivial nine-cell staircase stationary points (the $P_6$ configuration below) that cannot be eliminated by local convexity alone.
+
+We overcome all of these obstacles through a four-stage variational and potential-theoretic pipeline:
+\begin{enumerate}
+\item \textbf{Global penalized functional and second-order row-scaling rank reduction (Sections~5.1--5.3).} Rather than imposing fixed constraints $H(a \mid c) = x$ and $H(a \mid d) = y$ directly on unbounded tables, we minimize the nonlinear gap functional $\mathcal{J}(P) = I(c, d) - f(H(a \mid c), H(a \mid d))$ over the compact simplex of $2 \times M \times N$ half-erasure tables, prove by boundary-slope divergence ($\lambda \to 1^-$ as $x \to 0^+$ and $\lambda \to 0^+$ as $\alpha \beta \to (1 / 2)^-$) that a minimal-dimension counterexample must lie strictly in the curved interior $\Omega = \{(x, y) \in (0, \log 2)^2 : F^{-1}(x) F^{-1}(y) < 1 / 2\}$, and enforce positivity of every cell $w_{i j} = P_{0 i j} + P_{1 i j} > 0$ together with the multiplicative KKT law $w_{i j} / (u_i v_j) \ge D_a p_{a i}^{\lambda} q_{a j}^{\mu}$ (with equality whenever $P_{a i j} > 0$). Here $\lambda = -\partial_x f \in (0, 1)$ and $\mu = -\partial_y f \in (0, 1)$. Strict monotonicity of the row and column posteriors $p_i, q_j$ forces at most one mixed cell ($P_{0 i j} > 0$ and $P_{1 i j} > 0$) in each row and column. We then introduce a simultaneous row-rescaling and mixed-cell shear perturbation $P_{a i j}(t) = (1 + t \xi_i) P_{a i j} + (-1)^{1 - a} t \sigma_{i j}$ living in a subspace of dimension $M + |\mathcal{S}_{\mathrm{mix}}|$. Whenever $M + |\mathcal{S}_{\mathrm{mix}}| \ge 4$, three linear constraints guarantee $\dot{H}(a \mid c)(0) = 0$, and the second variation $\ddot{\mathcal{J}}(0) \ge 0$ turns out to be \emph{strictly negative semi-definite} thanks to strict slice convexity $\partial_{y y} f > 0$ (Theorem~1.1), forcing $\sigma \equiv 0$, every column sum invariant, and $\mathcal{J}(P(t))$ affine in $t$ so we can slide along a ray until a row vanishes and drop $M$ by $1$. By transpose symmetry, every minimal-dimension table obeys
+\[
+M + |\mathcal{S}_{\mathrm{mix}}| \le 3 \qquad \text{and} \qquad
+N + |\mathcal{S}_{\mathrm{mix}}| \le 3, \tag{1.20}
+\]
+ which immediately bounds $M, N \le 3$, forces all $3 \times 3$ and $3 \times 2$ candidates to be completely pure ($\mathcal{S}_{\mathrm{mix}} = \emptyset$), and leaves at most a single mixed cell when $M = N = 2$.
+\item \textbf{Legendre potential factorization and Stolarsky logarithmic-mean contraction (Section~4).} Setting $g = 1 - \lambda \in (0, 1)$ and $d = 1 - \mu \in (0, 1)$, the KKT equations evaluate the gap cleanly as $\mathcal{J}(P) = \frac{1}{2} \log((D_0 D_1 / 4) / \Phi_{g, d}^{P_4}(s_*, t_*))$ with $s_* = 1 - 1 / (2 \alpha)$ and $t_* = 1 - 1 / (2 \beta)$, where $\Phi_{g, d}^{P_4}(s, t) = (s^d + (1 - s^d) t^g)(1 - s)^d (1 - t)^g$. Up to transpose and $(0, 1) \leftrightarrow (1, 0)$ reversal, the unique surviving pure $3 \times 2$ support $P_3$ and the unique surviving pure $3 \times 3$ support $P_6$ have factored potentials $\Phi_{g, d}^{P_3}(s_1, s_2, t_1) = N_3 D_3$ and $\Phi_{g, d}^{P_6}(s_1, s_2, t_1, t_2) = N_6 D_6$, and their KKT systems reduce to fixed-point equations in logit variables $u = \log(p / (1 - p))$. Using a sharp elementary Stolarsky-type inequality \cite{Sto75} for the power-ratio $(1 - t^{1 + g}) / (1 - t^g) < \frac{1 + g}{2 g}(1 + t)$, we prove that all nonlinear logit transition maps have $\ell_{\infty}$ Lipschitz norm strictly below $1 - g$ (or $1 - d$). An M-matrix sign-propagation argument shows that each of $\Phi_{g, d}^{P_3}$ and $\Phi_{g, d}^{P_6}$ has \emph{at most one} interior stationary point, while a fractional-power $O(\varepsilon^g)$ boundary perturbation shows that the global maximum of $\Phi_{g, d}^{P_6}$ strictly exceeds that of $\Phi_{g, d}^{P_3}$, which strictly exceeds that of $\Phi_{g, d}^{P_4}$. Hence every $P_3$ or $P_6$ KKT point coincides with the unique global maximizer of its potential and therefore satisfies $D_0 D_1 / 4 > \Phi_{g, d}^{P_4}(s_*, t_*)$, or equivalently $\mathcal{J}(P) > 0$, eliminating $M = 3$ and $N = 3$ outright.
+\item \textbf{Exact $2 \times 2$ classification and rigidity (Sections~5.4--5.5).} On $M = N = 2$ with $|\mathcal{S}_{\mathrm{mix}}| \le 1$, eliminating the single-mixed-cell configurations by weighted KKT inequalities leaves only the pure $P_4$ staircase and its reversal, whose marginals and entropy equations uniquely determine $W_{\alpha, \beta}$ and $W^{\mathrm{dual}}_{\alpha, \beta}$. Because the nonexistence argument rules out $\mathcal{J}(P) \le 0$ for every reduced non-$P_4$ table, it simultaneously establishes Conjecture~2 and four-atom rigidity (Theorem~1.3), and the existence of finite minimizers yields closedness of $\mathcal{W}_{1/2}$ (Theorem~1.4).
+\item \textbf{Stabilization, rectangle KL obstruction, and erasure-conditioned decomposition (Section~6).} Independent product additivity and coordinate-projection witnesses yield the exact polyhedral stabilization $\mathcal{W}^*(Q)$ for every mutually deterministic $Q$ (Theorems 1.5 and 1.7), along with the explicit two-copy midpoint $(r_p / 2, r_p / 2, 0) \in (1 / 2) \cdot \mathcal{W}(Q_p^{\otimes 2})$ for all $p \in (0, 1 / 2]$. For Theorem~1.7, assuming $(H - y, y, 0) \in \mathcal{W}(Q)$ forces $c$ and $d$ to be strictly independent, and partitioning the support cells of $c$ and $d$ by the atoms of $a$ bounds $y$ from below by $-\pi_{\min} \log(1 - \pi_{\min})$ whenever $y > 0$. For Theorem~1.9, conditioning any extension $P$ of $Q_p$ on the binary erasure indicator $e = \mathbf{1}_{(a, b) = (1, 1)}$ transfers the $Q_{1/2}$ lower envelope of Theorem~1.2 via two sharp log-sum and entropy-subadditivity inequalities to $I(c, d) \ge 2 p\, f(x_{\mathrm{eff}}, y_{\mathrm{eff}}) - h(1 - 2 p)$ with $x_{\mathrm{eff}} = (I(a, b \mid c) + \eta(1 - 2 p)) / (2 p)$, which at $x = y = r_p / 2$ stays strictly above $3 / 1000$ across the entire interval $p \in [497 / 1000, 1 / 2]$ by certified rational logarithm bounds.
+\end{enumerate}
+
+Section~2 develops the basic Shannon-entropy and Ingleton-region calculus. Section~3 proves Theorem~1.1 and derives the first and second partial derivatives of $f$. Section~4 establishes the Stolarsky inequality and the potential domination hierarchy $\max \Phi_{g, d}^{P_4} < \max \Phi_{g, d}^{P_3} < \max \Phi_{g, d}^{P_6}$. Section~5 proves Theorems 1.2, 1.3, and 1.4. Section~6 proves Theorems 1.5, 1.6, 1.7, 1.8, and 1.9. Section~7 presents numerical profiles, discusses the remaining open questions from \cite{CC26} (including Conjectures 1 and 4 and the transition threshold in $(1 / 4, 497 / 1000)$), and documents the Lean 4 formalization in namespace \leandecl{Arxiv261204559}.
+
+\section{Elementary Entropy Calculus and Structure of the Ingleton Region}
+
+\subsection{Entropy, divergence, and mutually deterministic reduction}
+
+All properties of $\eta(u) = -u \log u$ and $h(u) = \eta(u) + \eta(1 - u)$ follow directly from the fundamental inequality $\log t \le t - 1$ for $t > 0$, with equality if and only if $t = 1$. In particular, $\eta$ is continuous on $[0, \infty)$ and strictly concave on $[0, \infty)$ with $\eta'(u) = -\log u - 1$ and $\eta''(u) = -1 / u$ on $(0, \infty)$, satisfies the scaling identity $\eta(u v) = u \eta(v) + v \eta(u)$ for $u, v \ge 0$, vanishes at $u = 0$ and $u = 1$, and satisfies $\eta(u) > 0$ on $(0, 1)$. For $u, v \ge 0$ with $u + v > 0$, the scaling law yields the homogeneous grouping identity
+\begin{equation}
+\eta(u) + \eta(v) - \eta(u + v) = (u + v)\, h\Bigl(\frac{v}{u + v}\Bigr) \ge 0, \tag{2.1}
+\end{equation}
+
+with equality if and only if $u = 0$ or $v = 0$, and more generally $\eta(u + v) \le \eta(u) + \eta(v)$ for all $u, v \ge 0$ since $\log u, \log v \le \log(u + v)$ when $u, v > 0$.
+
+\begin{lemma}[Gibbs inequality, basic nonnegativity, and independence]
+Let $P$ and $R$ be joint probability mass functions on a finite set $\Omega$.
+\begin{enumerate}
+\item If $P(\omega) > 0$ implies $R(\omega) > 0$, then $\sum_{\omega : P(\omega) > 0} P(\omega) \log(P(\omega) / R(\omega)) \ge 0$, with equality if and only if $P = R$.
+\item For every joint probability mass function $W$ on $\mathcal{C} \times \mathcal{D}$, one has $I(W) = H(c) + H(d) - H(c, d) \ge 0$, with equality if and only if $W(c, d) = (\sum_{d'} W(c, d'))(\sum_{c'} W(c', d))$ for all $(c, d)$.
+\item For every joint probability mass function $T$ on $\mathcal{A} \times \mathcal{B} \times \mathcal{C}$, one has $I(a, b \mid c) = \sum_{c : p(c) > 0} p(c)\, I(T(\cdot, \cdot \mid c)) \ge 0$, and for independent product distributions $H(P \otimes R) = H(P) + H(R)$.
+\item If $T \ge 0$ on $\mathcal{A} \times \mathcal{B} \times \mathcal{C}$ has a mutually deterministic $(\mathcal{A}, \mathcal{B})$-marginal $Q(a, b) = \sum_c T(a, b, c)$, then $H(a, b, c) = H(a, c) = H(b, c)$ and hence $I(a, b \mid c) = H(a, c) - H(c) = H(b, c) - H(c) \le H(a) = H(b) = I(Q)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For (1), apply $\log(R(\omega) / P(\omega)) \le R(\omega) / P(\omega) - 1$, multiply by $P(\omega) > 0$, and sum over $\omega$: the right-hand side is $\sum_{P(\omega) > 0} R(\omega) - 1 \le 0$, with equality if and only if $R(\omega) = P(\omega)$ on $\{P > 0\}$ and $R(\omega) = 0$ outside $\{P > 0\}$. Part (2) applies (1) to $W$ and the product of its marginals. Part (3) expands $\eta(p(c) q) = p(c) \eta(q) + q \eta(p(c))$ on each fiber $p(c) > 0$ and applies (2). For (4), mutual determinism implies that for each $(a, c)$ at most one $b$ satisfies $T(a, b, c) > 0$, so $\sum_b \eta(T(a, b, c)) = \eta(\sum_b T(a, b, c))$, giving $H(a, b, c) = H(a, c)$ and symmetrically $H(a, b, c) = H(b, c)$; thus $I(a, b \mid c) = H(a, c) - H(c) = H(a) - I(a, c) \le H(a)$, and $I(Q) = H(a) + H(b) - H(a, b) = H(a)$ similarly.
+\end{proof}
+
+\subsection{Upward closure, interpolation, and additivity of Ingleton regions}
+
+\begin{lemma}[Structural operations on $\mathcal{W}(Q)$ and $\mathcal{W}^*(Q)$]
+Let $Q$ be a joint probability mass function on a finite product $\mathcal{A} \times \mathcal{B}$.
+\begin{enumerate}
+\item (Symmetry and upward closure.) If $(x, y, z) \in \mathcal{W}(Q)$, then $x, y, z \ge 0$, $(y, x, z) \in \mathcal{W}(Q)$, and $(x, y, z') \in \mathcal{W}(Q)$ for every $z' \ge z$.
+\item (Upward erasure interpolation.) If $(x, y, 0) \in \mathcal{W}(Q)$, then $(x, s y + (1 - s) I(Q), 0) \in \mathcal{W}(Q)$ and $(s x + (1 - s) I(Q), y, 0) \in \mathcal{W}(Q)$ for every $s \in [0, 1]$. In particular, if $(0, 0, 0) \in \mathcal{W}(Q)$, then $(x, y, 0) \in \mathcal{W}(Q)$ for all $(x, y) \in [0, I(Q)]^2$.
+\item (Product additivity and convexity of $\mathcal{W}^*(Q)$.) If $(x_1, y_1, z_1) \in \mathcal{W}(Q_1)$ and $(x_2, y_2, z_2) \in \mathcal{W}(Q_2)$, then $(x_1 + x_2, y_1 + y_2, z_1 + z_2) \in \mathcal{W}(Q_1 \otimes Q_2)$. In particular, $\mathcal{W}(Q) \subseteq \mathrm{cl}(\mathcal{W}(Q)) \subseteq \mathcal{W}^*(Q)$, the set $\mathcal{W}^*(Q)$ is closed, convex, symmetric in $(x, y)$, and upward closed in $z$, and it contains the three corner points $(0, I(Q), 0)$, $(I(Q), 0, 0)$, and $(0, 0, H(p_a))$.
+\item (Universal Ingleton lower bound on $\mathcal{W}(Q)$ and $\mathcal{W}^*(Q)$.) If $Q$ is mutually deterministic with $H = H(p_a)$, then every $(x, y, z) \in \mathcal{W}^*(Q)$ satisfies $x, y \in [0, H]$ and $z \ge \max(0, H - x - y)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For (1), swapping $\mathcal{C}$ and $\mathcal{D}$ swaps $x$ and $y$. Given $z' \ge z$, pick $m \ge 1$ with $\log m \ge z' - z$; the continuous function $R_t = (1 - t) \delta_0 + t u_m$ on $\{0, \ldots, m - 1\}$ (interpolating between a point mass and the uniform distribution) achieves $H(R_t) = z' - z$ at some $t \in [0, 1]$ by the intermediate value theorem. Appending an independent shared random variable $k \sim R_t$ to both $c$ and $d$, namely $P'(a, b, (c, k), (d, k')) = \mathbf{1}_{k = k'} P(a, b, c, d) R_t(k)$, leaves $I(a, b \mid c, k)$ and $I(a, b \mid d, k)$ unchanged and replaces $I(c, d)$ by $I(c, d) + H(R_t) = z'$.
+
+For (2), let $P$ on $\mathcal{A} \times \mathcal{B} \times \mathcal{C} \times \mathcal{D}$ realize $(x, y, 0)$, write $P_{a b c}(a, b, c) = \sum_{d \in \mathcal{D}} P(a, b, c, d)$, and define $P_s$ on $\mathcal{A} \times \mathcal{B} \times \mathcal{C} \times (\mathcal{D} \sqcup \{\bot\})$ for $s \in [0, 1]$ by $P_s(a, b, c, d) = s P(a, b, c, d)$ for $d \in \mathcal{D}$ and $P_s(a, b, c, \bot) = (1 - s) P_{a b c}(a, b, c)$. Summing over $\mathcal{D} \sqcup \{\bot\}$ recovers $P_{a b c}$ identically, so $I_{P_s}(a, b \mid c) = x$. Summing over $\mathcal{C}$ yields $s P_{a b d}(a, b, d)$ on $d \in \mathcal{D}$ and $(1 - s) Q(a, b)$ on $\bot$, so the scaling law for $\eta$ gives $I_{P_s}(a, b \mid \tilde{d}) = s y + (1 - s) I(Q)$. Finally, since $I_P(c, d) = 0$, Lemma~2.1(2) gives $P_{c d}(c, d) = P_c(c) P_d(d)$, whence the $(c, \tilde{d})$-marginal of $P_s$ factors as $P_c(c) \cdot (s P_d(d))$ on $\mathcal{D}$ and $P_c(c) \cdot (1 - s)$ on $\bot$, so $I_{P_s}(c, \tilde{d}) = 0$. The symmetric statement follows by Lemma~2.2(1), and applying both interpolations starting from $(0, 0, 0)$ fills $[0, I(Q)]^2 \times \{0\}$.
+
+For (3), the tensor product $P_1 \otimes P_2$ has additive entropies by Lemma~2.1(3), so $\tau(P_1 \otimes P_2) = \tau(P_1) + \tau(P_2)$. Thus for $t_i \in n_i^{-1} \mathcal{W}(Q^{\otimes n_i})$ and rational $\theta = a / b \in (0, 1)$ we obtain $\theta t_1 + (1 - \theta) t_2 \in (b n_1 n_2)^{-1} \mathcal{W}(Q^{\otimes (b n_1 n_2)})$; taking closures yields convexity of $\mathcal{W}^*(Q)$. The three corner points belong to $\mathcal{W}(Q)$: taking $c = (a, b)$ and $d = 0$ gives $(0, I(Q), 0)$; swapping gives $(I(Q), 0, 0)$; taking $c = d = a$ gives $I(a, b \mid a) = 0$ and $I(a, a) = H(p_a)$.
+
+For (4), if $Q$ is mutually deterministic then so is $Q^{\otimes n}$, with first-marginal entropy $H(p_a^{\otimes n}) = n H$. For any finite extension $P$ of $Q^{\otimes n}$, Lemma~2.1(4) yields $0 \le I(a^n, b^n \mid c) = H(a^n \mid c) \le n H$ and $0 \le I(a^n, b^n \mid d) = H(a^n \mid d) \le n H$. Moreover, chain-rule expansion and nonnegativity of $I(c, d \mid a^n)$ and $H(a^n \mid c, d)$ give the universal mutually deterministic Ingleton inequality
+\begin{equation}
+\begin{aligned}
+I(a^n, b^n \mid c) + I(a^n, b^n \mid d) + I(c, d) - n H
+&= \bigl(H(a^n, c) + H(a^n, d) - H(a^n, c, d) - H(a^n)\bigr) \\
+&\quad + \bigl(H(a^n, c, d) - H(c, d)\bigr) \\
+&= I(c, d \mid a^n) + H(a^n \mid c, d) \ge 0.
+\end{aligned} \tag{2.2}
+\end{equation}
+
+Dividing by $n$ shows that $n^{-1} \cdot \mathcal{W}(Q^{\otimes n})$ lies in the closed set $\{(x, y, z) : x, y \in [0, H],\; z \ge \max(0, H - x - y)\}$, and passing to the closure proves (4).
+\end{proof}
+
+\subsection{Two-layer table representation for the half-erasure distribution}
+
+Specialize now to $Q_{1/2}$ on $\{0, 1\}^2$. Every extension $P$ of $Q_{1/2}$ vanishes when $a = b$ because $\sum_{c, d} P(a, a, c, d) = Q_{1/2}(a, a) = 0$. Enumerating $\mathcal{C} \simeq \{0, \ldots, M - 1\}$ and $\mathcal{D} \simeq \{0, \ldots, N - 1\}$, $P$ is completely encoded by the \emph{half-erasure table} $T_{a i j} = P(a, 1 - a, i, j)$ ($a \in \{0, 1\}$, $0 \le i < M$, $0 \le j < N$), characterized by
+\begin{equation}
+T_{a i j} \ge 0 \quad \text{for all } a, i, j, \qquad
+\sum_{i = 0}^{M - 1} \sum_{j = 0}^{N - 1} T_{0 i j}
+= \sum_{i = 0}^{M - 1} \sum_{j = 0}^{N - 1} T_{1 i j} = \frac{1}{2}. \tag{2.3}
+\end{equation}
+
+For such a table $T$, define the cell masses, row and column layer sums, row and column marginals, and row and column posteriors by
+\begin{equation}
+\begin{aligned}
+w_{i j} &= T_{0 i j} + T_{1 i j}, &
+r_{a i} &= \sum_{j} T_{a i j}, &
+u_i &= \sum_{j} w_{i j} = r_{0 i} + r_{1 i}, &
+p_i &= \frac{r_{1 i}}{u_i}, \\
+& &
+c_{a j} &= \sum_{i} T_{a i j}, &
+v_j &= \sum_{i} w_{i j} = c_{0 j} + c_{1 j}, &
+q_j &= \frac{c_{1 j}}{v_j}.
+\end{aligned} \tag{2.4}
+\end{equation}
+
+By Lemma~2.1(4) and (2.1), the Ingleton triple of $P$ is $\tau(P) = (X(T), Y(T), Z(T))$, where
+\begin{equation}
+\begin{aligned}
+X(T) &= \sum_{i} \bigl(\eta(r_{0 i}) + \eta(r_{1 i}) - \eta(u_i)\bigr) = \sum_{u_i > 0} u_i h(p_i), \\
+Y(T) &= \sum_{j} \bigl(\eta(c_{0 j}) + \eta(c_{1 j}) - \eta(v_j)\bigr) = \sum_{v_j > 0} v_j h(q_j), \\
+Z(T) &= \sum_{i} \eta(u_i) + \sum_{j} \eta(v_j) - \sum_{i, j} \eta(w_{i j}).
+\end{aligned} \tag{2.5}
+\end{equation}
+
+Three symmetries preserve (2.3): row and column permutations, matrix transposition $(T^{\top})_{a j i} = T_{a i j}$ (which swaps $(X, Y)$ and preserves $Z$), and layer reversal $(T^{\mathrm{rev}})_{a i j} = \allowbreak T_{1 - a, i, j}$ (which replaces $(p_i, q_j)$ by $(1 - p_i, 1 - q_j)$ and preserves $(X, Y, Z)$). Dropping a row with $u_i = 0$ leaves $(X, Y, Z)$ unchanged, and merging two positive rows $i_1 \neq i_2$ with $p_{i_1} = p_{i_2}$ into a single row $T'_{a, i_1, j} = T_{a, i_1, j} + T_{a, i_2, j}$ leaves $X(T)$ and $Y(T)$ invariant (by (2.1)) while satisfying $Z(T') \le Z(T)$ because
+\begin{equation}
+\eta(u_{i_1}) + \eta(u_{i_2}) - \eta(u_{i_1} + u_{i_2})
+= (u_{i_1} + u_{i_2}) h\Bigl(\frac{u_{i_2}}{u_{i_1} + u_{i_2}}\Bigr)
+\le \sum_j (w_{i_1 j} + w_{i_2 j}) h\Bigl(\frac{w_{i_2 j}}{w_{i_1 j} + w_{i_2 j}}\Bigr) \tag{2.6}
+\end{equation}
+
+by concavity of $h$ (Jensen's inequality across columns with weights $(w_{i_1 j} + w_{i_2 j}) / (u_{i_1} + u_{i_2})$). After sorting rows and columns in increasing order of $p_i$ and $q_j$, any table $T$ of minimal dimension sum $M + N$ for $\mathcal{J}(T) = Z(T) - f(X(T), Y(T))$ is therefore \emph{strictly reduced}: $u_i > 0$ for all $i$, $v_j > 0$ for all $j$, $0 \le p_0 < p_1 < \ldots < p_{M - 1} \le 1$, and $0 \le q_0 < q_1 < \ldots < q_{N - 1} \le 1$.
+
+\section{Coordinate Bijection and Differential Geometry of the Half-Erasure Surface}
+
+In this section we prove Theorem~1.1 and compute the first and second partial derivatives of $f(x, y) = G(F^{-1}(y), F^{-1}(x))$ needed for the variational reduction in Section~5.
+
+\subsection{\texorpdfstring{The coordinate bijection $F$ and four-atom attainment}{The coordinate bijection F and four-atom attainment}}
+
+Recall $F(t) = \eta(t - 1 / 2) + \eta(1 / 2) - \eta(t)$ for $t \in [1 / 2, 1]$. By (2.1) with $u = t - 1 / 2$ and $v = 1 / 2$, one has $F(t) = t\, h(1 / (2 t))$, with boundary values $F(1 / 2) = \eta(0) + \eta(1 / 2) - \eta(1 / 2) = 0$ and $F(1) = \eta(1 / 2) + \eta(1 / 2) - \eta(1) = \log 2$. On $(1 / 2, 1)$, differentiating term by term gives
+\begin{equation}
+F'(t) = \log\frac{t}{t - 1 / 2} > 0, \qquad
+F''(t) = \frac{1}{t} - \frac{1}{t - 1 / 2} = -\frac{1}{2 t (t - 1 / 2)} < 0. \tag{3.1}
+\end{equation}
+
+Hence $F$ is continuous, strictly increasing, and strictly concave on $[1 / 2, 1]$, satisfying $\lim_{t \to (1 / 2)^+} F'(t) = \allowbreak +\infty$ and $F'(1) = \log 2$. By the intermediate value theorem, $F$ maps $[1 / 2, 1]$ homeomorphically onto $[0, \log 2]$, and $F^{-1}(x) = \inf \{t \in [1 / 2, 1] : x \le F(t)\}$ satisfies $F^{-1}(F(t)) = t$ on $[1 / 2, 1]$, $F(F^{-1}(x)) = x$ on $[0, \log 2]$, continuity and strict monotonicity on $[0, \log 2]$, and the inverse-function derivative
+\begin{equation}
+(F^{-1})'(x) = \frac{1}{F'(F^{-1}(x))} = \frac{1}{\log\bigl(\beta / (\beta - 1 / 2)\bigr)},
+\qquad \beta = F^{-1}(x) \in (1 / 2, 1). \tag{3.2}
+\end{equation}
+
+\begin{lemma}[Attainment of $(F(\beta), F(\alpha), G(\alpha, \beta))$ across ${[1 / 2, 1]^2}$]
+Let $\alpha, \beta \in [1 / 2, 1]$.
+\begin{enumerate}
+\item If $\alpha \beta \le 1 / 2$, then $3 / 2 - \alpha - \beta = (1 - \alpha)(1 - \beta) + (1 / 2 - \alpha \beta) \ge 0$, so $W_{\alpha, \beta}$ in \textup{(1.8)} is a joint probability mass function on $\{0, 1\}^4$ with base marginal $Q_{1/2}$ and Ingleton triple $\tau(W_{\alpha, \beta}) = (F(\beta), F(\alpha), G(\alpha, \beta))$. Moreover $G(\alpha, \beta) \ge 0$, with $G(\alpha, \beta) = 0$ if and only if $\alpha \beta = 1 / 2$.
+\item If $\alpha \beta > 1 / 2$, then $(F(\beta), F(\alpha), 0) \in \mathcal{W}_{1/2}$ via the five-atom independent-auxiliary distribution on $\{0, 1\}^4$ with $c \sim \mathrm{Bernoulli}(\beta)$, $d \sim \mathrm{Bernoulli}(\alpha)$ independent, putting all mass of $(c, d) \in \{(0, 0), (0, 1), (1, 0)\}$ on $(a, b) = (0, 1)$, mass $\alpha \beta - 1 / 2 > 0$ on $(0, 1, 1, 1)$, and mass $1 / 2$ on $(1, 0, 1, 1)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For (1), the identity $3 / 2 - \alpha - \beta = (1 - \alpha)(1 - \beta) + (1 / 2 - \alpha \beta)$ yields nonnegativity, the $(0, 1)$-sum is $(3 / 2 - \alpha - \beta) + (\alpha - 1 / 2) + (\beta - 1 / 2) = 1 / 2$, and the $(1, 0)$-sum is $1 / 2$. The row sums of $W_{\alpha, \beta}$ are $(r_{0 0}, r_{1 0}) = (1 - \beta, 0)$ and $(r_{0 1}, r_{1 1}) = (\beta - 1 / 2, 1 / 2)$, so $u = (1 - \beta, \beta)$ and $X = \eta(\beta - 1 / 2) + \eta(1 / 2) - \eta(\beta) = F(\beta)$; similarly $v = (1 - \alpha, \alpha)$ and $Y = F(\alpha)$, while $Z = h(\beta) + h(\alpha) - \sum_{i, j} \eta(w_{i j}) = G(\alpha, \beta)$. By Lemma~2.1(2), $G(\alpha, \beta) = Z \ge 0$, with equality if and only if $w_{i j} = u_i v_j$ for all $i, j$, which holds if and only if $1 / 2 = w_{1 1} = \alpha \beta$.
+
+For (2), take $W(c, d) = u_c v_d$ with $u = (1 - \beta, \beta)$ and $v = (1 - \alpha, \alpha)$, and split $W(1, 1) = \alpha \beta$ into the two entries $P(0, 1, 1, 1) = \alpha \beta - 1 / 2 > 0$ and $P(1, 0, 1, 1) = 1 / 2$, while assigning $W(0, 0), W(0, 1), W(1, 0)$ wholly to $(a, b) = (0, 1)$. Then the $(0, 1)$-sum is $(1 - \alpha \beta) + (\alpha \beta - 1 / 2) = 1 / 2$, the $(1, 0)$-sum is $1 / 2$, the row sums remain $(1 - \beta, 0)$ and $(\beta - 1 / 2, 1 / 2)$ giving $X = F(\beta)$, the column sums remain $(1 - \alpha, 0)$ and $(\alpha - 1 / 2, 1 / 2)$ giving $Y = F(\alpha)$, and $Z = I(u \otimes v) = 0$.
+\end{proof}
+
+\subsection{First and second derivatives, strict slice convexity, and proof of Theorem~1.1}
+
+Define the open parameter domain $\mathcal{D}_0 = \{(\alpha, \beta) \in (1 / 2, 1)^2 : \alpha \beta < 1 / 2\}$ and its Cartesian image $\Omega = \{(x, y) \in (0, \log 2)^2 : F^{-1}(x) F^{-1}(y) < 1 / 2\}$. Note that for $(\alpha, \beta) \in \mathcal{D}_0$, one has $3 / 2 - \alpha - \beta = (1 - \alpha)(1 - \beta) + (1 / 2 - \alpha \beta) > (1 - \alpha)(1 - \beta) > 0$. Define the slope functions $\lambda, \mu : \mathcal{D}_0 \to \mathbb{R}$ by
+\begin{equation}
+\lambda(\alpha, \beta)
+= \frac{\log\frac{\beta (3 / 2 - \alpha - \beta)}{(1 - \beta)(\beta - 1 / 2)}}
+{\log\frac{\beta}{\beta - 1 / 2}}, \qquad
+\mu(\alpha, \beta) = \lambda(\beta, \alpha)
+= \frac{\log\frac{\alpha (3 / 2 - \alpha - \beta)}{(1 - \alpha)(\alpha - 1 / 2)}}
+{\log\frac{\alpha}{\alpha - 1 / 2}}. \tag{3.3}
+\end{equation}
+
+\begin{lemma}[Slopes, boundary limits, and strict slice convexity of $f$]
+Let $(\alpha, \beta) \in \mathcal{D}_0$ and $(x, y) = (F(\beta), F(\alpha)) \in \Omega$.
+\begin{enumerate}
+\item \emph{One has $\lambda(\alpha, \beta) \in (0, 1)$ and $\mu(\alpha, \beta) \in (0, 1)$, and $f$ is continuously differentiable on $\Omega$ with}
+\[
+\frac{\partial f}{\partial x}(x, y) = -\lambda(\alpha, \beta), \qquad
+\frac{\partial f}{\partial y}(x, y) = -\mu(\alpha, \beta). \tag{3.4}
+\]
+
+\item For fixed $\alpha \in (1 / 2, 1)$, as $\beta \to (1 / 2)^+$ one has $\lambda(\alpha, \beta) \to 1$, and as $\beta \to (1 / (2 \alpha))^-$ one has $\lambda(\alpha, \beta) \to 0$.
+\item \emph{The unmixed second partial derivative $\partial^2 f / \partial y^2$ exists on $\Omega$ and is strictly positive:}
+\[
+\frac{\partial^2 f}{\partial y^2}(x, y)
+= \frac{1}{\bigl(F'(\alpha)\bigr)^2}\left[
+\frac{1}{3 / 2 - \alpha - \beta} - \frac{1}{1 - \alpha}
++ \frac{1 - \mu(\alpha, \beta)}{2 \alpha (\alpha - 1 / 2)}\right] > 0. \tag{3.5}
+\]
+
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For (1), differentiating $G(\alpha, \beta)$ with respect to $\beta$ gives
+\begin{equation}
+\frac{\partial G}{\partial \beta}(\alpha, \beta)
+= \log\frac{1 - \beta}{\beta} - \log\frac{3 / 2 - \alpha - \beta}{\beta - 1 / 2}
+= -\log\frac{\beta (3 / 2 - \alpha - \beta)}{(1 - \beta)(\beta - 1 / 2)}. \tag{3.6}
+\end{equation}
+
+By the chain rule and (3.2), $\partial_x f(x, y) = \partial_{\beta} G(\alpha, \beta) / F'(\beta) = -\lambda(\alpha, \beta)$, and symmetry $G(\alpha, \beta) = G(\beta, \alpha)$ gives $\partial_y f(x, y) = -\mu(\alpha, \beta)$. To see $0 < \lambda(\alpha, \beta) < 1$, note that the denominator $\log(\beta / (\beta - 1 / 2))$ is strictly positive; the numerator exceeds $0$ because $\beta (3 / 2 - \alpha - \beta) - (1 - \beta)(\beta - 1 / 2) = (1 - 2 \alpha \beta) / 2 > 0$, and is strictly smaller than $\log(\beta / (\beta - 1 / 2))$ because $(3 / 2 - \alpha - \beta) / (1 - \beta) = 1 - (\alpha - 1 / 2) / (1 - \beta) < 1$.
+
+For (2), write $\lambda(\alpha, \beta) = 1 + \log((3 / 2 - \alpha - \beta) / (1 - \beta)) / \log(\beta / (\beta - 1 / 2))$. As $\beta \to (1 / 2)^+$, the numerator of the fraction converges to $\log(2 (1 - \alpha))$ while the denominator tends to $+\infty$, so $\lambda(\alpha, \beta) \to 1$. As $\beta \to (1 / (2 \alpha))^-$, $1 - 2 \alpha \beta \to 0^+$ while $\log(\beta / (\beta - 1 / 2)) \to \log(1 / (1 - \alpha)) > 0$, so $\lambda(\alpha, \beta) \to 0$.
+
+For (3), differentiating $-\mu(\alpha, \beta) = \partial_{\alpha} G(\alpha, \beta) / F'(\alpha)$ with respect to $\alpha$ gives $\partial_{\alpha}(-\mu) = (\partial_{\alpha \alpha} G - F''(\alpha) \partial_{\alpha} G / F'(\alpha)) / F'(\alpha) = (\partial_{\alpha \alpha} G + \mu F''(\alpha)) / F'(\alpha)$. Now $\partial_{\alpha \alpha} G = -1 / \alpha - 1 / (1 - \alpha) + 1 / (3 / 2 - \alpha - \beta) + 1 / (\alpha - 1 / 2) = 1 / (3 / 2 - \alpha - \beta) - 1 / (1 - \alpha) - F''(\alpha)$ by (3.1), so multiplying by $(F^{-1})'(y) = 1 / F'(\alpha)$ yields (3.5). Because $0 < 3 / 2 - \alpha - \beta < 1 - \alpha$ (since $\beta > 1 / 2$), one has $1 / (3 / 2 - \alpha - \beta) - 1 / (1 - \alpha) > 0$, while $1 - \mu(\alpha, \beta) > 0$ and $2 \alpha (\alpha - 1 / 2) > 0$, so every term inside the brackets in (3.5) is strictly positive.
+\end{proof}
+
+On $\Omega$, the same chain rule gives the mixed partial derivative $\partial_{x y} f(x, y) = \allowbreak (F'(\alpha) F'(\beta) (3 / 2 - \alpha - \beta))^{-1} > 0$, and combining (3.3) with the full second differential yields the directional second derivative for any curves $X(t), Y(t)$ with $X(0) = x$, $Y(0) = y$, and $\dot{X}(0) = 0$:
+\begin{equation}
+\left.\frac{d^2}{dt^2} f\bigl(X(t), Y(t)\bigr)\right|_{t = 0}
+= -\lambda(\alpha, \beta) \ddot{X}(0) - \mu(\alpha, \beta) \ddot{Y}(0)
++ \frac{\partial^2 f}{\partial y^2}(x, y) \bigl(\dot{Y}(0)\bigr)^2. \tag{3.7}
+\end{equation}
+
+\begin{proof}[Proof of Theorem~1.1]
+The bijection, monotonicity, strict concavity, continuity, and endpoint properties of $F$ and $F^{-1}$ were established above. Since the two branches of $G$ in (1.9) agree along the hyperbola $\alpha \beta = 1 / 2$ (Lemma~3.1(1)) and each branch is continuous on its closed subdomain of $[1 / 2, 1]^2$, $G$ is continuous on $[1 / 2, 1]^2$, hence $f$ is continuous on $[0, \log 2]^2$. Symmetry, nonnegativity, and the zero-locus characterization $f(x, y) = 0 \iff F^{-1}(x) F^{-1}(y) \ge 1 / 2$ follow from Lemma~3.1. At $x = 0$ we have $F^{-1}(0) = 1 / 2$, so setting $\alpha = F^{-1}(u) \in [1 / 2, 1]$ gives $\alpha \cdot (1 / 2) \le 1 / 2$ and
+\begin{equation}
+\begin{aligned}
+f(0, u) &= G\bigl(\alpha, \frac{1}{2}\bigr)
+= h(\alpha) + h\bigl(\frac{1}{2}\bigr)
+- \bigl(\eta(1 - \alpha) + \eta(\alpha - \frac{1}{2}) + \eta(0) + \eta(\frac{1}{2})\bigr) \\
+&= \log 2 - \bigl(\eta(\alpha - \frac{1}{2}) + \eta(\frac{1}{2}) - \eta(\alpha)\bigr)
+= \log 2 - F(\alpha) = \log 2 - u,
+\end{aligned} \tag{3.8}
+\end{equation}
+and symmetrically $f(u, 0) = \log 2 - u$. Fix any $x \in (0, \log 2)$ and define the upper endpoint $y_{\max}(x) = F(1 / (2 F^{-1}(x))) \in (0, \log 2)$; on $(0, y_{\max}(x))$, the function $y \mapsto f(x, y)$ has strictly increasing derivative $-\mu(F^{-1}(y),\allowbreak F^{-1}(x))$ by Lemma~3.2(3), and continuity up to the endpoints $0$ and $y_{\max}(x)$ gives strict convexity on $[0, y_{\max}(x)]$, with horizontal slices identical by symmetry. Finally, at the axis corners $q_1 = (0, \log 2)$ and $q_2 = (\log 2, 0)$ we have $f(q_1) = f(q_2) = 0$, whereas at their midpoint $q_* = ((\log 2) / 2,\allowbreak (\log 2) / 2)$ strict concavity of $F$ gives $(\log 2) / 2 = F(1 / 2) / 2 +\allowbreak F(1) / 2 < F(3 / 4)$ and in fact $F(1 / \sqrt{2}) > (\log 2) / 2$: directly, $1 / \sqrt{2} > 7 / 10$ and $F(7 / 10) = \eta(1 / 5) +\allowbreak \eta(1 / 2) -\allowbreak \eta(7 / 10) =\allowbreak (2 \log 5 - 7 \log(10 / 7)) / 10 +\allowbreak (\log 2) / 2 > (\log 2) / 2$ since $5^2 \cdot 7^7 = 20588575 > 10^7$, which yields $\alpha_* = F^{-1}((\log 2) / 2) <\allowbreak 7 / 10 < 1 / \sqrt{2}$. Hence $\alpha_*^2 < 1 / 2$ and $f(q_*) > 0 = (f(q_1) + f(q_2)) / 2$, disproving convexity of $f$ on $[0, \log 2]^2$.
+\end{proof}
+
+\section{\texorpdfstring{Stolarsky Contraction and Strict Domination of the $P_3$ and $P_6$ Potentials}{Stolarsky Contraction and Strict Domination of the P3 and P6 Potentials}}
+
+In this section we establish the purely analytic backbone of the elimination of $M = 3$ and $N = 3$: for all $g, d \in (0, 1)$, the three potentials
+\begin{equation}
+\begin{aligned}
+\Phi_{g, d}^{P_4}(s, t)
+&= \bigl(s^d + (1 - s^d) t^g\bigr)(1 - s)^d (1 - t)^g, \\
+\Phi_{g, d}^{P_3}(s_1, s_2, t_1)
+&= N_3(s_1, s_2, t_1)\, D_3(s_1, s_2, t_1), \\
+\Phi_{g, d}^{P_6}(s_1, s_2, t_1, t_2)
+&= N_6(s_1, s_2, t_1, t_2)\, D_6(s_1, s_2, t_1, t_2),
+\end{aligned} \tag{4.1}
+\end{equation}
+
+where
+\begin{equation}
+\begin{aligned}
+N_3(s_1, s_2, t_1) &= s_2^d + (s_1^d - s_2^d) t_1^g, \\
+D_3(s_1, s_2, t_1) &= (1 - s_1)^d + \bigl((1 - s_2)^d - (1 - s_1)^d\bigr)(1 - t_1)^g, \\
+N_6(s_1, s_2, t_1, t_2) &= s_2^d + (s_1^d - s_2^d) t_1^g + (1 - s_1^d) t_2^g, \\
+D_6(s_1, s_2, t_1, t_2) &= (1 - s_1)^d (1 - t_2)^g
++ \bigl((1 - s_2)^d - (1 - s_1)^d\bigr)(1 - t_1)^g,
+\end{aligned} \tag{4.2}
+\end{equation}
+
+obey the strict global maximum hierarchy $\max \Phi_{g, d}^{P_4} < \max \Phi_{g, d}^{P_3} < \max \Phi_{g, d}^{P_6}$, and each of $\Phi_{g, d}^{P_3}$ and $\Phi_{g, d}^{P_6}$ admits a \emph{unique} interior KKT stationary point (which therefore coincides with its unique global maximizer). Notice the exact boundary embeddings and transposition symmetries:
+\begin{equation}
+\begin{aligned}
+\Phi_{g, d}^{P_3}(1, s, t) &= \Phi_{g, d}^{P_4}(s, t) = \Phi_{d, g}^{P_4}(t, s), \\
+\Phi_{g, d}^{P_6}(s_1, s_2, t_1, 0) &= \Phi_{g, d}^{P_3}(s_1, s_2, t_1), \\
+\Phi_{g, d}^{P_6}(s_1, s_2, t_1, t_2) &= \Phi_{d, g}^{P_6}(t_1, t_2, s_1, s_2).
+\end{aligned} \tag{4.3}
+\end{equation}
+
+\subsection{Power-ratio Stolarsky inequality and logit-map contraction}
+
+\begin{lemma}[Sharp power-ratio and two-point Stolarsky inequality]
+Let $g \in (0, 1)$.
+\begin{enumerate}
+\item \emph{For every $t \in (0, 1)$,}
+\[
+\frac{1 - t^{1 + g}}{1 - t^g} < \frac{1 + g}{2 g}\, (1 + t). \tag{4.4}
+\]
+
+\item \emph{For all $0 < p_2 < p_3 < 1$,}
+\[
+\frac{p_3^{1 + g} - p_2^{1 + g}}{p_3^g - p_2^g}
++ \frac{(1 - p_2)^{1 + g} - (1 - p_3)^{1 + g}}{(1 - p_2)^g - (1 - p_3)^g}
+< \frac{1 + g}{g}. \tag{4.5}
+\]
+
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For (1), clearing the positive denominator $2 g (1 - t^g)$ shows that (4.4) is equivalent to $\kappa(t) > 0$, where
+\begin{equation}
+\kappa(t) = (1 - g) + (1 + g) t - (1 + g) t^g - (1 - g) t^{1 + g}. \tag{4.6}
+\end{equation}
+
+We have $\kappa(1) = 0$, $\kappa'(t) = (1 + g)(1 - g t^{g - 1} - (1 - g) t^g)$ with $\kappa'(1) = 0$, and
+\begin{equation}
+\kappa''(t) = g (1 - g^2)\, t^{g - 2} (1 - t) > 0 \qquad \text{for all } t \in (0, 1). \tag{4.7}
+\end{equation}
+
+Thus $\kappa'$ is strictly increasing on $(0, 1)$, giving $\kappa'(t) < \kappa'(1) = 0$, hence $\kappa$ is strictly decreasing on $(0, 1]$ and $\kappa(t) > \kappa(1) = 0$ for all $t \in (0, 1)$.
+
+For (2), write $t_1 = p_2 / p_3 \in (0, 1)$ and $t_2 = (1 - p_3) / (1 - p_2) \in (0, 1)$. Factoring $p_3$ out of the first ratio and $1 - p_2$ out of the second, and applying (4.4) to both $t_1$ and $t_2$, yields
+\begin{equation}
+\begin{aligned}
+\frac{p_3^{1 + g} - p_2^{1 + g}}{p_3^g - p_2^g}
++ \frac{(1 - p_2)^{1 + g} - (1 - p_3)^{1 + g}}{(1 - p_2)^g - (1 - p_3)^g}
+&< \frac{1 + g}{2 g}\bigl(p_3 (1 + t_1) + (1 - p_2)(1 + t_2)\bigr) \\
+&= \frac{1 + g}{2 g}\bigl((p_3 + p_2) + (1 - p_2 + 1 - p_3)\bigr)
+= \frac{1 + g}{g}.
+\end{aligned} \tag{4.8}
+\end{equation}
+
+This proves (4.5) (compare Stolarsky \cite{Sto75}).
+\end{proof}
+
+Introduce the logistic bijection $\sigma(u) = (1 + e^{-u})^{-1} : \mathbb{R} \to (0, 1)$ and its inverse $\ell(p) = \log(p / (1 - p)) : (0, 1) \to \mathbb{R}$, satisfying $\sigma'(u) = \sigma(u)(1 - \sigma(u))$ and $1 - \sigma(u) = \sigma(-u)$. For $g \in (0, 1)$, define the three logit transition functions
+\begin{equation}
+\begin{aligned}
+\chi_g(u) &= \log\frac{\sigma(u)^g}{1 - (1 - \sigma(u))^g}, \qquad
+\tilde{\chi}_g(u) = \log\frac{1 - \sigma(u)^g}{(1 - \sigma(u))^g} = -\chi_g(-u), \\
+\psi_g(u_2, u_3)
+&= \log\frac{\sigma(u_3)^g - \sigma(u_2)^g}{(1 - \sigma(u_2))^g - (1 - \sigma(u_3))^g}
+\qquad (u_2 < u_3).
+\end{aligned} \tag{4.9}
+\end{equation}
+
+\begin{lemma}[Strict $(1 - g)$-contraction of $\chi_g$, $\tilde{\chi}_g$, and $\psi_g$]
+Let $g \in (0, 1)$.
+\begin{enumerate}
+\item For all $u, u' \in \mathbb{R}$, there exist $a, \tilde{a} \in (0, 1 - g)$ such that $\chi_g(u') - \chi_g(u) = -a (u' - u)$ and $\tilde{\chi}_g(u') - \tilde{\chi}_g(u) = -\tilde{a} (u' - u)$.
+\item \emph{For all $u_2 < u_3$ and $u'_2 < u'_3$ in $\mathbb{R}$, there exist $c_2, c_3 > 0$ with $c_2 + c_3 < 1 - g$ such that}
+\[
+\psi_g(u'_2, u'_3) - \psi_g(u_2, u_3) = -c_2 (u'_2 - u_2) - c_3 (u'_3 - u_3). \tag{4.10}
+\]
+
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Set $p = \sigma(u) \in (0, 1)$ and $q = 1 - p \in (0, 1)$. Using $\sigma'(u) = p q$, direct differentiation gives
+\begin{equation}
+\chi_g'(u) = g q - \frac{g p q^g}{1 - q^g} = -\frac{g (q^g - q)}{1 - q^g}. \tag{4.11}
+\end{equation}
+
+Since $q, g \in (0, 1)$, we have $q < q^g < 1$, so $-\chi_g'(u) > 0$. Moreover, $-\chi_g'(u) < 1 - g$ is equivalent to $(1 - g) + g q - q^g > 0$, which holds on $(0, 1)$ because $\phi(w) = (1 - g) + g w - w^g$ satisfies $\phi(1) = 0$ and $\phi'(w) = g (1 - w^{g - 1}) < 0$ on $(0, 1)$. The mean value theorem yields $a \in (0, 1 - g)$ with $\chi_g(u') - \chi_g(u) = -a (u' - u)$, and $\tilde{\chi}_g(u) = -\chi_g(-u)$ yields $\tilde{a} \in (0, 1 - g)$ with $\tilde{\chi}_g(u') - \tilde{\chi}_g(u) = -\tilde{a} (u' - u)$.
+
+For (2), writing $p_k = \sigma(u_k)$ ($0 < p_2 < p_3 < 1$) and $q_k = 1 - p_k$, differentiation gives $\partial_{u_2} \psi_g = -b_2$ and $\partial_{u_3} \psi_g = -b_3$, where
+\begin{equation}
+\begin{aligned}
+b_2(u_2, u_3) &= g\left(\frac{p_2^g q_2}{p_3^g - p_2^g} - \frac{p_2 q_2^g}{q_2^g - q_3^g}\right), \\
+b_3(u_2, u_3) &= g\left(\frac{p_3 q_3^g}{q_2^g - q_3^g} - \frac{p_3^g q_3}{p_3^g - p_2^g}\right)
+= b_2(-u_3, -u_2).
+\end{aligned} \tag{4.12}
+\end{equation}
+
+Over the positive denominator $(p_3^g - p_2^g)(q_2^g - q_3^g)$, the numerator of $b_2 / g$ equals $p_2^g q_2^g (1 - p_2^{1 - g} p_3^g - q_2^{1 - g} q_3^g) > 0$, because strict weighted AM--GM gives $p_2^{1 - g} p_3^g < (1 - g) p_2 + g p_3$ and $q_2^{1 - g} q_3^g < (1 - g) q_2 + g q_3$ (as $p_2 \neq p_3$), whose sum is $1$. Thus $b_2 > 0$ and $b_3 = b_2(-u_3, -u_2) > 0$. Adding the two expressions in (4.12) and simplifying using $q_k = 1 - p_k$ yields the exact algebraic identity
+\begin{equation}
+\begin{aligned}
+b_2 + b_3 &= g\left(
+\frac{p_2^g (1 - p_2) - p_3^g (1 - p_3)}{p_3^g - p_2^g}
++ \frac{p_3 (1 - p_3)^g - p_2 (1 - p_2)^g}{(1 - p_2)^g - (1 - p_3)^g}\right) \\
+&= g\left(
+\frac{p_3^{1 + g} - p_2^{1 + g}}{p_3^g - p_2^g}
++ \frac{(1 - p_2)^{1 + g} - (1 - p_3)^{1 + g}}{(1 - p_2)^g - (1 - p_3)^g} - 2\right).
+\end{aligned} \tag{4.13}
+\end{equation}
+
+By Lemma~4.1(2), the parenthetical quantity is strictly smaller than $(1 + g) / g - 2 = (1 - g) / g$, so $b_2 + b_3 < 1 - g$ everywhere on $\{u_2 < u_3\}$. Applying the one-variable mean value theorem to $\tau \mapsto \psi_g((1 - \tau) u_2 + \tau u'_2, (1 - \tau) u_3 + \tau u'_3)$ on $[0, 1]$ (noting that the convex domain $\{u_2 < u_3\}$ contains the entire segment) gives $c_2, c_3 > 0$ with $c_2 + c_3 < 1 - g$ and $\psi_g(u'_2, u'_3) - \psi_g(u_2, u_3) = -c_2 (u'_2 - u_2) - c_3 (u'_3 - u_3)$. (Thus all three maps $\chi_g, \tilde{\chi}_g, \psi_g$ are strictly decreasing in every argument, with total derivative magnitude strictly less than $1 - g$.)
+\end{proof}
+
+\subsection{\texorpdfstring{Fractional-power boundary repulsion and strict domination of $P_3$ and $P_6$}{Fractional-power boundary repulsion and strict domination of P3 and P6}}
+
+Say that $(s_1, s_2, t_1)$ satisfies the \emph{$P_3$ stationary system} $\mathrm{Stat}_{P_3}(g, d)$ if $0 < s_2 < s_1 < 1$, $t_1 \in (0, 1)$, and, writing $L_3 = \log(N_3 / D_3)$,
+\begin{equation}
+\begin{aligned}
+(1 - d)\, \ell(1 - s_1) &= L_3 + \tilde{\chi}_g\bigl(\ell(1 - t_1)\bigr), \\
+(1 - d)\, \ell(1 - s_2) &= L_3 + \chi_g\bigl(\ell(1 - t_1)\bigr), \\
+(1 - g)\, \ell(1 - t_1) &= L_3 + \psi_d\bigl(\ell(1 - s_1), \ell(1 - s_2)\bigr).
+\end{aligned} \tag{4.14}
+\end{equation}
+
+Say that $(s_1, s_2, t_1, t_2)$ satisfies the \emph{$P_6$ stationary system} $\mathrm{Stat}_{P_6}(g, d)$ if $0 < s_2 < s_1 < 1$, $0 < t_2 < t_1 < 1$, and, writing $L_6 = \log(N_6 / D_6)$,
+\begin{equation}
+\begin{aligned}
+(1 - d)\, \ell(1 - s_1) &= L_6 + \psi_g\bigl(\ell(1 - t_1), \ell(1 - t_2)\bigr), \\
+(1 - d)\, \ell(1 - s_2) &= L_6 + \chi_g\bigl(\ell(1 - t_1)\bigr), \\
+(1 - g)\, \ell(1 - t_1) &= L_6 + \psi_d\bigl(\ell(1 - s_1), \ell(1 - s_2)\bigr), \\
+(1 - g)\, \ell(1 - t_2) &= L_6 + \chi_d\bigl(\ell(1 - s_1)\bigr).
+\end{aligned} \tag{4.15}
+\end{equation}
+
+\begin{lemma}[Strict dominance and uniqueness of stationary points for $\Phi_{g, d}^{P_3}$ and $\Phi_{g, d}^{P_6}$]
+Let $g, d \in (0, 1)$.
+\begin{enumerate}
+\item \emph{The system $\mathrm{Stat}_{P_3}(g, d)$ has a unique solution $(s_1^*, s_2^*, t_1^*)$, which is the unique global maximizer of $\Phi_{g, d}^{P_3}$ on $\mathcal{K}_3 = \{(s_1, s_2, t_1) : 0 \le s_2 \le s_1 \le 1,\; 0 \le t_1 \le 1\}$, and for every $(s, t) \in [0, 1]^2$,}
+\[
+\Phi_{g, d}^{P_4}(s, t) < \Phi_{g, d}^{P_3}(s_1^*, s_2^*, t_1^*). \tag{4.16}
+\]
+
+\item \emph{The system $\mathrm{Stat}_{P_6}(g, d)$ has a unique solution $(\bar{s}_1, \bar{s}_2, \bar{t}_1, \bar{t}_2)$, which is the unique global maximizer of $\Phi_{g, d}^{P_6}$ on $\mathcal{K}_6 = \{(s_1, s_2, t_1, t_2) : 0 \le s_2 \le s_1 \le 1,\; 0 \le t_2 \le t_1 \le 1\}$, and for every $(s, t) \in [0, 1]^2$,}
+\[
+\Phi_{g, d}^{P_4}(s, t) < \Phi_{g, d}^{P_3}(s_1^*, s_2^*, t_1^*)
+< \Phi_{g, d}^{P_6}(\bar{s}_1, \bar{s}_2, \bar{t}_1, \bar{t}_2). \tag{4.17}
+\]
+
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Recall first the elementary fractional-power perturbation principle: if $r \in (0, 1)$, $A, B > 0$, and $H : \mathbb{R} \to \mathbb{R}$ is differentiable at $0$ with $H(0) > 0$, then for all sufficiently small $\varepsilon \in (0, 1)$ one has $(A + B \varepsilon^r) H(\varepsilon) = A H(0) + B H(0) \varepsilon^r - O(\varepsilon) > A H(0)$ since $\varepsilon^{1 - r} \to 0$.
+
+\emph{Step 1 (Uniqueness of $\mathrm{Stat}_{P_6}$ and $\mathrm{Stat}_{P_3}$).} Let $(a_1, a_2, b_1, b_2)$ and $(a'_1, a'_2, b'_1, b'_2)$ be two solutions of $\mathrm{Stat}_{P_6}(g, d)$, and write $y_k = \ell(1 - a'_k) - \ell(1 - a_k)$, $x_k = \ell(1 - b'_k) - \ell(1 - b_k)$ ($k = 1, 2$), and $\delta_L = L'_6 - L_6$. Suppose first that $\delta_L > 0$. Subtracting (4.15) and applying Lemma~4.2 (recalling the negative signs of the derivatives of $\psi_g, \chi_g, \psi_d, \chi_d$) gives
+\begin{equation}
+\begin{aligned}
+(1 - d) y_1 &= \delta_L - p_1 x_1 - p_2 x_2, &
+(1 - d) y_2 &= \delta_L - p_3 x_1, \\
+(1 - g) x_1 &= \delta_L - q_1 y_1 - q_2 y_2, &
+(1 - g) x_2 &= \delta_L - q_3 y_1,
+\end{aligned} \tag{4.18}
+\end{equation}
+
+with $p_1, p_2, p_3, q_1, q_2, q_3 > 0$, $p_1 + p_2 < 1 - g$, $p_3 < 1 - g$, $q_1 + q_2 < 1 - d$, and $q_3 < 1 - d$. Substituting $y_1, y_2$ into the equations for $x_1, x_2$ gives
+\begin{equation}
+\begin{aligned}
+(1 - d)(1 - g) x_1 &= (1 - d - q_1 - q_2) \delta_L
++ (q_1 p_1 + q_2 p_3) x_1 + q_1 p_2 x_2, \\
+(1 - d)(1 - g) x_2 &= (1 - d - q_3) \delta_L + q_3 p_1 x_1 + q_3 p_2 x_2.
+\end{aligned} \tag{4.19}
+\end{equation}
+
+In both rows the coefficient of $\delta_L$ is strictly positive while the positive coefficients of $(x_1, x_2)$ sum to strictly less than $(1 - d)(1 - g)$: for the first row, $q_1 (p_1 + p_2) + q_2 p_3 < (q_1 + q_2)(1 - g) < (1 - d)(1 - g)$, and for the second row, $q_3 (p_1 + p_2) < q_3 (1 - g) < (1 - d)(1 - g)$. Consequently $\min(x_1, x_2) > 0$ (if $x_k = \min(x_1, x_2) \le 0$, the $k$-th equation in (4.19) has strictly greater right-hand side than left-hand side), so $x_1, x_2 > 0$, and symmetrically $y_1, y_2 > 0$. Because $p \mapsto \ell(1 - p)$ is strictly decreasing on $(0, 1)$, this implies $a'_1 < a_1$, $a'_2 < a_2$, $b'_1 < b_1$, and $b'_2 < b_2$. Rewrite $N_6$ and $D_6$ in manifestly monotone form:
+\begin{equation}
+\begin{aligned}
+N_6(s_1, s_2, t_1, t_2)
+&= t_2^g + s_2^d (1 - t_1^g) + s_1^d (t_1^g - t_2^g), \\
+D_6(s_1, s_2, t_1, t_2)
+&= (1 - s_2)^d (1 - t_1)^g + (1 - s_1)^d \bigl((1 - t_2)^g - (1 - t_1)^g\bigr).
+\end{aligned} \tag{4.20}
+\end{equation}
+
+Since $N_6$ is strictly increasing in each of $(s_1, s_2, t_1, t_2)$ and $D_6$ is strictly decreasing in each of $(s_1, s_2, t_1, t_2)$ on the open simplex, $(a'_1, a'_2, b'_1, b'_2) < (a_1, a_2, b_1, b_2)$ forces $N'_6 < N_6$ and $D'_6 > D_6$, whence $L'_6 = \log(N'_6 / D'_6) < \log(N_6 / D_6) = L_6$, contradicting $\delta_L > 0$. By symmetry $\delta_L < 0$ is impossible, so $\delta_L = 0$. Setting $\delta_L = 0$ in (4.19) and taking $M_* = \max(|x_1|, |x_2|)$ immediately forces $M_* = 0$ by the same strict row-sum inequality, hence $x_1 = x_2 = y_1 = y_2 = 0$ and $(a_1, a_2, b_1, b_2) = (a'_1, a'_2, b'_1, b'_2)$. The exact same argument applies verbatim to $\mathrm{Stat}_{P_3}(g, d)$ using the three equations (4.14), the contraction bounds of Lemma~4.2, and strict monotonicity of $N_3 / D_3$.
+
+\emph{Step 2 (Global maximizer of $\Phi_{g, d}^{P_3}$ and strict domination over $\Phi_{g, d}^{P_4}$).} By compactness of $[0, 1]^2$ and $\mathcal{K}_3$, $\Phi_{g, d}^{P_4}$ attains a maximum at some $(s_0, t_0) \in [0, 1]^2$, strictly positive (for instance at $(1 / 2, 1 / 2)$), so $s_0, t_0 \in (0, 1)$ (at $s = 1$ or $t = 1$, $\Phi_{g, d}^{P_4} = 0$; at $s = 0$, $\Phi_{g, d}^{P_4}(0, t) = t^g (1 - t)^g$, increased by setting $s = \varepsilon > 0$ using fractional-power repulsion on $s^d (1 - t^g)$; symmetrically $t_0 > 0$). Now perturb $\Phi_{g, d}^{P_3}(1 - \varepsilon, s_0, t_0)$ as $\varepsilon \to 0^+$: we have $D_3(1 - \varepsilon, s_0, t_0) = (1 - s_0)^d (1 - t_0)^g + (1 - (1 - t_0)^g) \varepsilon^d$ and $N_3(1 - \varepsilon, s_0, t_0)$ is smooth at $\varepsilon = 0$ with positive value $s_0^d + (1 - s_0^d) t_0^g$. Since $d \in (0, 1)$ and $1 - (1 - t_0)^g > 0$, fractional-power repulsion yields $\varepsilon > 0$ with $\Phi_{g, d}^{P_3}(1 - \varepsilon, s_0, t_0) > \Phi_{g, d}^{P_3}(1, s_0, t_0) = \Phi_{g, d}^{P_4}(s_0, t_0)$.
+
+Let $(s_1^*, s_2^*, t_1^*) \in \mathcal{K}_3$ maximize $\Phi_{g, d}^{P_3}$. Then $\Phi_{g, d}^{P_3}(s_1^*, s_2^*, t_1^*) > \max_{[0, 1]^2} \Phi_{g, d}^{P_4}$. This strict inequality rules out every boundary face of $\mathcal{K}_3$: (i) $s_1^* = 1$ gives $\Phi_{g, d}^{P_4}(s_2^*, t_1^*)$; (ii) $s_2^* = 0$ gives $\Phi_{g, d}^{P_3}(s_1^*, 0, t_1^*) = s_1^d t_1^g ((1 - s_1)^d + (1 - (1 - s_1)^d)(1 - t_1)^g) = \Phi_{g, d}^{P_4}(1 - s_1^*, 1 - t_1^*)$; (iii) $s_1^* = s_2^* = s$ gives $s^d (1 - s)^d = \Phi_{g, d}^{P_4}(s, 0)$; (iv) $t_1^* = 0$ gives $s_2^d (1 - s_2)^d = \Phi_{g, d}^{P_4}(s_2^*, 0)$; and (v) $t_1^* = 1$ gives $s_1^d (1 - s_1)^d = \Phi_{g, d}^{P_4}(s_1^*, 0)$. Thus $0 < s_2^* < s_1^* < 1$ and $t_1^* \in (0, 1)$ lies in the open interior of $\mathcal{K}_3$. Setting the partial derivatives of $\log \Phi_{g, d}^{P_3} = \log N_3 + \log D_3$ with respect to $s_1, s_2, t_1$ to zero yields $N_3^{-1} d s_1^{d - 1} t_1^g = D_3^{-1} d (1 - s_1)^{d - 1} (1 - (1 - t_1)^g)$, $N_3^{-1} d s_2^{d - 1} (1 - t_1^g) = D_3^{-1} d (1 - s_2)^{d - 1} (1 - t_1)^g$, and $N_3^{-1} g (s_1^d - s_2^d) t_1^{g - 1} = D_3^{-1} g ((1 - s_2)^d - (1 - s_1)^d) (1 - t_1)^{g - 1}$; taking logarithms produces (4.14) directly, and Step 1 establishes uniqueness.
+
+\emph{Step 3 (Global maximizer of $\Phi_{g, d}^{P_6}$ and strict domination over $\Phi_{g, d}^{P_3}$).} Perturb $\Phi_{g, d}^{P_6}(s_1^*, s_2^*, t_1^*, \varepsilon)$ as $\varepsilon \to 0^+$: since $s_1^* \in (0, 1)$, we have $N_6(s_1^*, s_2^*, t_1^*, \varepsilon) = N_3(s_1^*, s_2^*, t_1^*) + (1 - (s_1^*)^d) \varepsilon^g$ with $1 - (s_1^*)^d > 0$ and $g \in (0, 1)$, while $D_6(s_1^*, s_2^*, t_1^*, \varepsilon)$ is smooth at $\varepsilon = 0$ with positive value $D_3(s_1^*, s_2^*, t_1^*)$. Fractional-power repulsion gives $\max_{\mathcal{K}_6} \Phi_{g, d}^{P_6} > \max_{\mathcal{K}_3} \Phi_{g, d}^{P_3}$, and by the transposition symmetry (4.3) it also strictly exceeds $\max_{\mathcal{K}_3} \Phi_{d, g}^{P_3}$. For any global maximizer $(\bar{s}_1, \bar{s}_2, \bar{t}_1, \bar{t}_2) \in \mathcal{K}_6$, every boundary face collapses to a value of $\Phi_{g, d}^{P_3}$ or $\Phi_{d, g}^{P_3}$: $\bar{t}_2 = 0$ gives $\Phi_{g, d}^{P_3}(\bar{s}_1, \bar{s}_2, \bar{t}_1)$; $\bar{t}_1 = \bar{t}_2 = t$ gives $\Phi_{g, d}^{P_3}(1, \bar{s}_2, t)$; $\bar{t}_1 = 1$ gives $\Phi_{g, d}^{P_3}(1, \bar{s}_1, \bar{t}_2)$; and $\bar{s}_2 = 0$, $\bar{s}_1 = \bar{s}_2$, $\bar{s}_1 = 1$ are ruled out identically by the $(g, d) \leftrightarrow (d, g)$ symmetry (4.3). Hence $0 < \bar{s}_2 < \bar{s}_1 < 1$ and $0 < \bar{t}_2 < \bar{t}_1 < 1$. Vanishing of the four first partial derivatives of $\log N_6 + \log D_6$ yields (4.15) upon taking logarithms, and Step 1 proves uniqueness.
+\end{proof}
+
+\section{\texorpdfstring{Resolution of Conjecture~2, Four-Atom Rigidity, and Closedness of $\mathcal{W}_{1/2}$}{Resolution of Conjecture 2, Four-Atom Rigidity, and Closedness of W(1/2)}}
+
+\subsection{Compactness, boundary-slope barriers, and multiplicative KKT conditions}
+
+For fixed integers $M, N \ge 1$, the set $\mathcal{T}_{M, N}$ of half-erasure tables satisfying (2.3) is a nonempty compact subset of $\mathbb{R}^{2 M N}$, and the penalized gap functional
+\begin{equation}
+\mathcal{J}(T) = Z(T) - f\bigl(X(T), Y(T)\bigr) \tag{5.1}
+\end{equation}
+
+is continuous on $\mathcal{T}_{M, N}$ (by continuity of $\eta$ and Theorem~1.1), so $\mathcal{J}$ attains its minimum on $\mathcal{T}_{M, N}$. To prove both $\mathcal{J}(T) \ge 0$ for all tables and the rigidity of all strictly reduced tables with $\mathcal{J}(T) = 0$ and $(X(T), Y(T)) \in \Omega$, we first derive the multiplicative KKT conditions at any strictly reduced minimizer $T$ of $\mathcal{J}$ on $\mathcal{T}_{M, N}$ satisfying $\mathcal{J}(T) \le 0$ and $(X(T), Y(T)) \in \Omega$.
+
+For fixed $a \in \{0, 1\}$, rows $i, i_0$, and columns $j, j_0$ with $T_{a i_0 j_0} > 0$, define the single-layer mass transfer $T(\varepsilon)$ for $\varepsilon \in [0, T_{a i_0 j_0}]$ by adding $\varepsilon$ to $T_{a i j}$ and subtracting $\varepsilon$ from $T_{a i_0 j_0}$. This stays inside $\mathcal{T}_{M, N}$ and shifts $w_{i j}, r_{a i}, u_i, c_{a j}, v_j$ by $+\varepsilon$ and $w_{i_0 j_0}, r_{a i_0}, u_{i_0}, c_{a j_0}, v_{j_0}$ by $-\varepsilon$ (canceling when $i = i_0$ or $j = j_0$).
+
+\begin{lemma}[Strict cell positivity, multiplicative KKT law, and potential bound]
+Let $T \in \mathcal{T}_{M, N}$ be strictly reduced, satisfy $(X(T), Y(T)) \in \Omega$ and $\mathcal{J}(T) \le 0$, and minimize $\mathcal{J}$ over $\mathcal{T}_{M, N}$. Write $\alpha = F^{-1}(Y(T))$, $\beta = F^{-1}(X(T))$, $\lambda = \lambda(\alpha, \beta) \in (0, 1)$, $\mu = \mu(\alpha, \beta) \in (0, 1)$, $g = 1 - \lambda \in (0, 1)$, and $d = 1 - \mu \in (0, 1)$.
+\begin{enumerate}
+\item We have $M \ge 2$, $N \ge 2$, and $w_{i j} > 0$ for every $(i, j)$.
+\item \emph{There exist constants $D_0, D_1 > 0$ such that for every $(i, j)$,}
+\[
+D_0 (1 - p_i)^{\lambda} (1 - q_j)^{\mu} \le \frac{w_{i j}}{u_i v_j}, \qquad
+D_1 p_i^{\lambda} q_j^{\mu} \le \frac{w_{i j}}{u_i v_j}, \tag{5.2}
+\]
+ \emph{with equality in the first estimate whenever $T_{0 i j} > 0$ and in the second whenever $T_{1 i j} > 0$.}
+\item \emph{Every row and every column contains at most one mixed cell ($T_{0 i j} > 0$ and $T_{1 i j} > 0$), and}
+\[
+\frac{D_0 D_1}{4} \le \Phi_{g, d}^{P_4}\bigl(1 - \frac{1}{2 \alpha}, 1 - \frac{1}{2 \beta}\bigr). \tag{5.3}
+\]
+
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Recall that $\eta(\varepsilon) = -\varepsilon \log \varepsilon$ dominates $\varepsilon$ as $\varepsilon \to 0^+$ ($\eta(\varepsilon) / \varepsilon = -\log \varepsilon \to +\infty$), whereas for any $m_0 > 0$ one has $\eta(m_0 + s \varepsilon) - \eta(m_0) = s (-\log m_0 - 1) \varepsilon + o(\varepsilon)$.
+
+For (1), if $M = 1$ then $r_{0 0} = r_{1 0} = 1 / 2$, giving $X(T) = \log 2 \notin (0, \log 2)$; thus $M \ge 2$ and symmetrically $N \ge 2$. Suppose $w_{i j} = 0$ for some $(i, j)$. Since $u_i > 0$, choose $a \in \{0, 1\}$ with $r_{a i} > 0$, and pick $(i_0, j_0)$ with $T_{a i_0 j_0} > 0$. Under the transfer $T(\varepsilon)$ from $(a, i_0, j_0)$ to $(a, i, j)$, we have $Z(T(\varepsilon)) - Z(T) = -\eta(\varepsilon) + O(\varepsilon)$ (since $u_i, u_{i_0}, v_j, v_{j_0}, w_{i_0 j_0} > 0$ while $w_{i j}(\varepsilon) = \varepsilon$), $X(T(\varepsilon)) - X(T) = O(\varepsilon)$ (since $r_{a i}, r_{a i_0}, u_i, u_{i_0} > 0$), and $Y(T(\varepsilon)) - Y(T) = \mathbf{1}_{c_{a j} = 0} \eta(\varepsilon) + O(\varepsilon)$. Because $\partial_y f(X(T), Y(T)) = -\mu$ with $\mu < 1$, choosing $\bar{\mu} = (1 + \mu) / 2 \in (\mu, 1)$ yields $\mathcal{J}(T(\varepsilon)) - \mathcal{J}(T) \le -(1 - \bar{\mu}) \eta(\varepsilon) + O(\varepsilon) < 0$ for small $\varepsilon > 0$, contradicting minimality of $T$. Hence $w_{i j} > 0$ for all $(i, j)$.
+
+For (2), define for $r_{a i} > 0$ and $c_{a j} > 0$ the quantity
+\begin{equation}
+K_a(i, j) = \log\frac{w_{i j}}{u_i v_j}
+- \lambda \log\frac{r_{a i}}{u_i} - \mu \log\frac{c_{a j}}{v_j}. \tag{5.4}
+\end{equation}
+
+Whenever $T_{a i_0 j_0} > 0$, $r_{a i} > 0$, and $c_{a j} > 0$, all terms modified by $T(\varepsilon)$ are strictly positive at $\varepsilon = 0$, so by Lemma~3.2(1) and the chain rule $\mathcal{J}(T(\varepsilon))$ has right derivative $K_a(i, j) - K_a(i_0, j_0)$ at $\varepsilon = 0$; minimality forces $K_a(i_0, j_0) \le K_a(i, j)$. In particular, $K_a(i_0, j_0)$ has a constant value $\kappa_a$ across all $(i_0, j_0)$ with $T_{a i_0 j_0} > 0$. Setting $D_a = e^{\kappa_a} > 0$ and exponentiating $\kappa_a \le K_a(i, j)$ gives $D_a p_{a i}^{\lambda} q_{a j}^{\mu} \le w_{i j} / (u_i v_j)$ whenever $p_{a i} > 0$ and $q_{a j} > 0$ (where $p_{0 i} = 1 - p_i$, $p_{1 i} = p_i$, $q_{0 j} = 1 - q_j$, $q_{1 j} = q_j$), with equality whenever $T_{a i j} > 0$; when $p_{a i} = 0$ or $q_{a j} = 0$, the inequality (5.2) holds trivially because $\lambda, \mu > 0$ and $w_{i j} / (u_i v_j) > 0$.
+
+For (3), if $(i, j)$ is mixed ($T_{0 i j} > 0$ and $T_{1 i j} > 0$), then both equalities hold in (5.2), so $p_i, q_j \in (0, 1)$ and
+\begin{equation}
+D_0 (1 - p_i)^{\lambda} (1 - q_j)^{\mu} = \frac{w_{i j}}{u_i v_j} = D_1 p_i^{\lambda} q_j^{\mu},
+\qquad \text{hence} \qquad
+\left(\frac{q_j}{1 - q_j}\right)^{\mu}
+= \frac{D_0}{D_1} \left(\frac{1 - p_i}{p_i}\right)^{\lambda}. \tag{5.5}
+\end{equation}
+
+Because $q \mapsto (q / (1 - q))^{\mu}$ is strictly increasing on $(0, 1)$ and $j \mapsto q_j$ is strictly increasing, at most one $j$ can satisfy (5.5) for a given $i$; symmetrically at most one $i$ can satisfy (5.5) for a given $j$. In addition, (5.2) enforces monotone staircase separation: if $T_{1 i_1 j_1} > 0$ and $(i_2, j_2) \ge (i_1, j_1)$ with $(i_2, j_2) \neq (i_1, j_1)$, then $T_{0 i_2 j_2} = 0$, because otherwise $(p_{i_2} / (1 - p_{i_2}))^{\lambda} (q_{j_2} / (1 - q_{j_2}))^{\mu} \le D_0 / D_1 \le (p_{i_1} / (1 - p_{i_1}))^{\lambda} (q_{j_1} / (1 - q_{j_1}))^{\mu}$, contradicting strict monotonicity of $p_i$ and $q_j$.
+
+Finally, multiplying $\log(w_{i j} / (u_i v_j)) = \log D_a + \lambda \log p_{a i} + \mu \log q_{a j}$ by $T_{a i j}$ and summing over all $(a, i, j)$ with $T_{a i j} > 0$ yields
+\begin{equation}
+Z(T) = \frac{1}{2} \log(D_0 D_1) - \lambda X(T) - \mu Y(T)
+= \log 2 + \frac{1}{2} \log\frac{D_0 D_1}{4} - \lambda X(T) - \mu Y(T). \tag{5.6}
+\end{equation}
+
+On the other hand, $W_{\alpha, \beta}$ satisfies the exact same equality formula with the same $(\lambda, \mu)$ and parameters $s_* = 1 - 1 / (2 \alpha) = (\alpha - 1 / 2) / \alpha \in (0, 1)$, $t_* = 1 - 1 / (2 \beta) = (\beta - 1 / 2) / \beta \in (0, 1)$: direct substitution of (3.3) gives $D_0^* = (3 / 2 - \alpha - \beta) / ((1 - \alpha)(1 - \beta)) = 2 (s_*^d + (1 - s_*^d) t_*^g)$ and $D_1^* = 2^{\lambda + \mu - 1} \alpha^{-d} \beta^{-g} = 2 (1 - s_*)^d (1 - t_*)^g$, so
+\begin{equation}
+f\bigl(X(T), Y(T)\bigr) = G(\alpha, \beta)
+= \log 2 + \frac{1}{2} \log \Phi_{g, d}^{P_4}(s_*, t_*) - \lambda X(T) - \mu Y(T). \tag{5.7}
+\end{equation}
+
+Subtracting (5.7) from (5.6) gives $\mathcal{J}(T) = \frac{1}{2} \log((D_0 D_1 / 4) / \Phi_{g, d}^{P_4}(s_*, t_*))$, so $\mathcal{J}(T) \le 0$ is equivalent to (5.3).
+\end{proof}
+
+We also record the boundary exclusion proving that no global counterexample $\mathcal{J}(T) < 0$ can lie on $\partial \Omega$.
+
+\begin{lemma}[Boundary exclusion for $\mathcal{J}(T) < 0$]
+Every $T \in \mathcal{T}_{M, N}$ with $X(T) = 0$, or $Y(T) = 0$, or $F^{-1}(X(T)) F^{-1}(Y(T)) \ge 1 / 2$ satisfies $\mathcal{J}(T) \ge 0$. In particular, any minimizer of $\mathcal{J}$ on $\mathcal{T}_{M, N}$ with $\mathcal{J}(T) < 0$ satisfies $(X(T), Y(T)) \in \Omega$.
+\end{lemma}
+
+\begin{proof}
+If $F^{-1}(X(T)) F^{-1}(Y(T)) \ge 1 / 2$, then $f(X(T), Y(T)) = 0$ by Theorem~1.1, while $Z(T) = I(c, d) \ge 0$ by Lemma~2.1(2). If $X(T) = 0$, then $f(0, Y(T)) = \log 2 - Y(T)$ by Theorem~1.1, so $\mathcal{J}(T) = 0 + Y(T) + Z(T) - \log 2 \ge 0$ by the universal mutually deterministic Ingleton inequality (2.2); symmetrically $\mathcal{J}(T) \ge 0$ when $Y(T) = 0$, and $X(T) = \log 2$ or $Y(T) = \log 2$ implies $F^{-1}(X(T)) F^{-1}(Y(T)) \ge 1 \cdot (1 / 2) = 1 / 2$.
+\end{proof}
+
+In particular, by Lemma~5.2, no separate boundary-slope perturbation is required to locate a minimizer inside $\Omega$, because $\mathcal{J}(T) \ge 0$ holds directly on the entire complement $[0, \log 2]^2 \setminus \Omega$.
+
+\subsection{\texorpdfstring{Second-order row-scaling rank reduction to $M + |\mathcal{S}_{\mathrm{mix}}| \le 3$}{Second-order row-scaling rank reduction to M + |Smix| <= 3}}
+
+Write $\mathcal{S}_{\mathrm{mix}}(T) = \{(i, j) : T_{0 i j} > 0 \text{ and } T_{1 i j} > 0\}$.
+
+\begin{lemma}[Second-order row-scaling dimension reduction]
+Let $T \in \mathcal{T}_{M, N}$ be strictly reduced, minimize $\mathcal{J}$ over $\mathcal{T}_{M, N}$, and satisfy $(X(T), Y(T)) \in \Omega$ and $M + |\mathcal{S}_{\mathrm{mix}}(T)| \ge 4$. Then there exists a nonzero vector $\xi \in \mathbb{R}^M$ with $\sum_i u_i \xi_i = 0$ such that the row-rescaled family $T(t)_{a i j} = (1 + t \xi_i) T_{a i j}$ belongs to $\mathcal{T}_{M, N}$, preserves $X(T(t)) = X(T)$, $Y(T(t)) = Y(T)$, all column sums $v_j(t) = v_j$, and all column posteriors $q_j(t) = q_j$, and has affine mutual information $Z(T(t)) = Z(T) + \gamma t$ whenever $1 + t \xi_i \ge 0$ for all $i$. In particular, there exists $T' \in \mathcal{T}_{M - 1, N}$ with $X(T') = X(T)$, $Y(T') = Y(T)$, and $Z(T') \le Z(T)$ (and $\mathcal{J}(T') = \mathcal{J}(T)$).
+\end{lemma}
+
+\begin{proof}
+By Lemma~5.1(3), each row contains at most one element of $\mathcal{S}_{\mathrm{mix}}(T)$. Because $M + |\mathcal{S}_{\mathrm{mix}}(T)| \ge 4$, the real vector space $\mathcal{V} = \{(\xi, \sigma) \in \mathbb{R}^M \times \mathbb{R}^{M \times N} : \mathrm{supp}(\sigma) \subseteq \mathcal{S}_{\mathrm{mix}}(T)\}$ has dimension at least $4$, so elementary Gaussian elimination on three homogeneous linear equations yields a nonzero pair $(\xi, \sigma) \in \mathcal{V}$ satisfying (with $s_i = \sum_j \sigma_{i j}$)
+\begin{equation}
+\sum_{i = 0}^{M - 1} u_i \xi_i = 0, \qquad
+\sum_{i = 0}^{M - 1} r_{1 i} \xi_i + \sum_{i = 0}^{M - 1} s_i = 0, \qquad
+\sum_{i = 0}^{M - 1} u_i h(p_i) \xi_i
++ \sum_{i = 0}^{M - 1} \log\Bigl(\frac{1 - p_i}{p_i}\Bigr) s_i = 0. \tag{5.8}
+\end{equation}
+
+(Whenever $s_i \neq 0$, row $i$ contains a mixed cell, so $p_i \in (0, 1)$ and the logarithm is well defined.) Define the one-parameter perturbation
+\begin{equation}
+T(t)_{0 i j} = (1 + t \xi_i) T_{0 i j} - t \sigma_{i j}, \qquad
+T(t)_{1 i j} = (1 + t \xi_i) T_{1 i j} + t \sigma_{i j}. \tag{5.9}
+\end{equation}
+
+The first two equations in (5.8) ensure $\sum_{i, j} T(t)_{0 i j} = \sum_{i, j} T(t)_{1 i j} = 1 / 2$ for all $t$, and for $|t| < \delta_0$ sufficiently small we have $T(t) \in \mathcal{T}_{M, N}$ (if $T_{a i j} = 0$ then $\sigma_{i j} = 0$, so $T(t)_{a i j} = 0$; if $T_{a i j} > 0$ then $T(t)_{a i j} > 0$ by continuity) and $(X(T(t)), Y(T(t))) \in \Omega$. Observe the cell, row, and column evolutions: $w_{i j}(t) = (1 + t \xi_i) w_{i j}$ and $u_i(t) = (1 + t \xi_i) u_i$ are independent of $\sigma$, while $r_{0 i}(t) = (1 + t \xi_i) r_{0 i} - t s_i$, $r_{1 i}(t) = (1 + t \xi_i) r_{1 i} + t s_i$, and $c_{0 j}(t) = c_{0 j} + t \dot{c}_{0 j}$, $c_{1 j}(t) = c_{1 j} + t \dot{c}_{1 j}$, $v_j(t) = v_j + t \dot{v}_j$ with $\dot{c}_{0 j} + \dot{c}_{1 j} = \dot{v}_j = \sum_i w_{i j} \xi_i$.
+
+We compute the first and second derivatives of $Z(T(t))$, $X(T(t))$, and $Y(T(t))$ at $t = 0$:
+\begin{itemize}
+\item \emph{Mutual information $Z(T(t))$.} Using $\eta((1 + t \xi_i) m) = (1 + t \xi_i) \eta(m) + m \eta(1 + t \xi_i)$ and $u_i = \sum_j w_{i j}$, the nonlinear terms $m \eta(1 + t \xi_i)$ cancel identically between $\sum_i \eta(u_i(t))$ and $\sum_{i, j} \eta(w_{i j}(t))$:
+\end{itemize}
+\begin{equation}
+\sum_i \eta(u_i(t)) - \sum_{i, j} \eta(w_{i j}(t))
+= \sum_i (1 + t \xi_i)\Bigl(\eta(u_i) - \sum_j \eta(w_{i j})\Bigr), \tag{5.10}
+\end{equation}
+
+which is strictly affine in $t$ (zero second derivative). Differentiating $\sum_j \eta(v_j(t))$ twice therefore gives
+\begin{equation}
+\ddot{Z}(0) = -\sum_{j = 0}^{N - 1} \frac{\dot{v}_j^2}{v_j} \le 0. \tag{5.11}
+\end{equation}
+\begin{itemize}
+\item \emph{Row conditional entropy $X(T(t))$.} On rows with $s_i = 0$, the term $\eta(r_{0 i}(t)) + \eta(r_{1 i}(t)) - \eta(u_i(t)) = (1 + t \xi_i) u_i h(p_i)$ is affine in $t$. On rows with $s_i \neq 0$, both $r_{0 i}, r_{1 i} > 0$; the first derivative at $t = 0$ sums to the left-hand side of the third equation in (5.8), so $\dot{X}(0) = 0$, while using $\frac{d^2}{dt^2}[\eta(a_0 + t b_0) + \eta(a_1 + t b_1) - \eta(a_0 + a_1 + t(b_0 + b_1))]|_{t = 0} = -(a_0 b_1 - a_1 b_0)^2 / (a_0 a_1 (a_0 + a_1))$ gives
+\end{itemize}
+\begin{equation}
+\ddot{X}(0) = -\sum_{s_i \neq 0} \frac{(u_i s_i)^2}{r_{0 i} r_{1 i} u_i} \le 0. \tag{5.12}
+\end{equation}
+\begin{itemize}
+\item \emph{Column conditional entropy $Y(T(t))$.} If $c_{a j} = 0$, then $T_{a i j} = 0$ and $\sigma_{i j} = 0$ for all $i$, so $c_{a j}(t) \equiv 0$ and column $j$ contributes identically $0$ to $Y(T(t))$. On mixed columns ($c_{0 j} > 0$ and $c_{1 j} > 0$), the same quadratic identity yields
+\end{itemize}
+\begin{equation}
+\ddot{Y}(0) = -\sum_{c_{0 j}, c_{1 j} > 0}
+\frac{(c_{0 j} \dot{c}_{1 j} - c_{1 j} \dot{c}_{0 j})^2}{c_{0 j} c_{1 j} v_j} \le 0. \tag{5.13}
+\end{equation}
+
+Combining (5.11)--(5.13) with the second-order chain rule (3.7) (since $\dot{X}(0) = 0$) and local minimality of $\mathcal{J}(T(t))$ at $t = 0$ gives
+\begin{equation}
+0 \le \ddot{\mathcal{J}}(0)
+= -\sum_{j} \frac{\dot{v}_j^2}{v_j}
++ \lambda \ddot{X}(0) + \mu \ddot{Y}(0)
+- \frac{\partial^2 f}{\partial y^2}\bigl(X(T), Y(T)\bigr) \bigl(\dot{Y}(0)\bigr)^2 \le 0. \tag{5.14}
+\end{equation}
+
+Because $\lambda > 0$, $\mu > 0$ (Lemma~3.2(1)), and $\partial_{y y} f > 0$ (Lemma~3.2(3)), every single summand in (5.14) must vanish: (i) $\dot{v}_j = 0$ for all $j$; (ii) $s_i = 0$ for all $i$, hence $\sigma_{i j} = 0$ for all $(i, j)$ because each row has at most one mixed cell; and (iii) on every column with $c_{0 j}, c_{1 j} > 0$, one has $c_{0 j} \dot{c}_{1 j} - c_{1 j} \dot{c}_{0 j} = 0$, which together with $\dot{c}_{0 j} + \dot{c}_{1 j} = \dot{v}_j = 0$ gives $v_j \dot{c}_{1 j} = 0$, so $\dot{c}_{1 j} = \dot{c}_{0 j} = 0$ (and this also holds trivially on pure columns). Since $(\xi, \sigma) \neq (0, 0)$ and $\sigma = 0$, we have $\xi \neq 0$. All invariance claims for $T(t)_{a i j} = (1 + t \xi_i) T_{a i j}$ now hold directly whenever $1 + t \xi_i \ge 0$ (with $Z(T(t)) = Z(T) + \gamma t$ affine by (5.10) and $v_j(t) \equiv v_j$). Since $\sum_i u_i \xi_i = 0$ and $\xi \neq 0$, $\xi$ has both strictly positive and strictly negative entries, so $\{t \in \mathbb{R} : \forall i,\, 1 + t \xi_i \ge 0\} = [t_-, t_+]$ with $t_- < 0 < t_+$. Minimality of $\mathcal{J}(T(t)) = \mathcal{J}(T) + \gamma t$ at $t = 0$ forces $\gamma = 0$; evaluating at $t = t_+$ zeros out at least one row while keeping $X, Y, Z$ unchanged, and deleting that zero row yields $T' \in \mathcal{T}_{M - 1, N}$.
+\end{proof}
+
+\subsection{\texorpdfstring{Elimination of pure $3 \times 3$ and $3 \times 2$ KKT tables}{Elimination of pure 3 x 3 and 3 x 2 KKT tables}}
+
+If $T \in \mathcal{T}_{M, N}$ satisfies the hypotheses of Lemma~5.1 and has no row- or column-scaling reduction, Lemma~5.3 applied to $T$ and $T^{\top}$ gives (1.20): $M + |\mathcal{S}_{\mathrm{mix}}(T)| \le 3$ and $N + |\mathcal{S}_{\mathrm{mix}}(T)| \le 3$ (and $M, N \ge 2$ by Lemma~5.1(1)). Therefore $\max(M, N) = 3$ forces $\mathcal{S}_{\mathrm{mix}}(T) = \emptyset$, meaning that every cell $(i, j)$ is \emph{pure}: since $w_{i j} > 0$, either $T_{0 i j} > 0 = T_{1 i j}$ (a \emph{$0$-cell}) or $T_{1 i j} > 0 = T_{0 i j}$ (a \emph{$1$-cell}).
+
+For any pure strictly reduced KKT table, define the layer-$1$ support of row $i$ by $S_i = \{j : T_{1 i j} > 0\}$. By monotone staircase separation (Section~5.1), $S_i$ is an upward closed suffix of $\{0, \ldots, N - 1\}$ and $S_0 \subseteq S_1 \subseteq \ldots \subseteq S_{M - 1}$. Moreover, \emph{no two distinct rows can have the same support}: summing the KKT equality $T_{0 i j} = D_0 u_i v_j (1 - p_i)^{\lambda} (1 - q_j)^{\mu}$ over $j \notin S_i$ yields $u_i (1 - p_i) = r_{0 i} = u_i (1 - p_i)^{\lambda} \sum_{j \notin S_i} D_0 v_j (1 - q_j)^{\mu}$, so
+\begin{equation}
+(1 - p_i)^g = \sum_{j \notin S_i} D_0 v_j (1 - q_j)^{\mu}, \qquad
+p_i^g = \sum_{j \in S_i} D_1 v_j q_j^{\mu}, \tag{5.15}
+\end{equation}
+
+(including the boundary cases $p_i = 1$ with $S_i = \{0, \ldots, N - 1\}$ and $p_i = 0$ with $S_i = \emptyset$), so $S_{i_1} = S_{i_2}$ would imply $(1 - p_{i_1})^g = (1 - p_{i_2})^g$, contradicting $p_{i_1} < p_{i_2}$. By transposition, the column supports are likewise strictly nested suffixes of $\{0, \ldots, M - 1\}$:
+\begin{equation}
+(1 - q_j)^d = \sum_{i : j \notin S_i} D_0 u_i (1 - p_i)^{\lambda}, \qquad
+q_j^d = \sum_{i : j \in S_i} D_1 u_i p_i^{\lambda}. \tag{5.16}
+\end{equation}
+
+\begin{lemma}[Elimination of pure $3 \times 3$ and $3 \times 2$ KKT tables]
+No strictly reduced pure KKT table $T \in \mathcal{T}_{M, N}$ satisfying (5.2) and (5.3) with $g, d \in (0, 1)$ exists for $(M, N) \in \{(3, 3), (3, 2), (2, 3)\}$.
+\end{lemma}
+
+\begin{proof}
+Suppose first that $(M, N) = (3, 3)$. The suffix sizes $|S_0| < |S_1| < |S_2|$ lie in $\{0, 1, 2, 3\}$, leaving four triples $(0, 1, 2)$, $(0, 1, 3)$, $(0, 2, 3)$, and $(1, 2, 3)$. The middle two are excluded because $(0, 1, 3)$ gives identical column supports $\{2\} = \{2\}$ for columns $0$ and $1$, while $(0, 2, 3)$ gives identical column supports $\{1, 2\} = \{1, 2\}$ for columns $1$ and $2$. Reversing layers and reversing row and column indices ($Q_{a i j} = T_{1 - a, 2 - i, 2 - j}$, swapping $D_0 \leftrightarrow D_1$) exchanges $(1, 2, 3)$ with $(0, 1, 2)$. Thus we need only rule out $(|S_0|, |S_1|, |S_2|) = (0, 1, 2)$, the six-$0$-cell, three-$1$-cell staircase $P_6$ with $1$-cells $\{(1, 2),\allowbreak (2, 1),\allowbreak (2, 2)\}$ and $0$-cells $\{(0, 0),\allowbreak (0, 1),\allowbreak (0, 2),\allowbreak (1, 0),\allowbreak (1, 1),\allowbreak (2, 0)\}$.
+
+For this table, $p_0 = 0 < p_1 < p_2 < 1$ and $q_0 = 0 < q_1 < q_2 < 1$. Set $s_1 = 1 - q_1$, $s_2 = 1 - q_2$, $t_1 = 1 - p_1$, and $t_2 = 1 - p_2$, so $0 < s_2 < s_1 < 1$ and $0 < t_2 < t_1 < 1$. Put $A_i = D_0 u_i (1 - p_i)^{\lambda}$, $B_i = D_1 u_i p_i^{\lambda}$, $a_j = D_0 v_j (1 - q_j)^{\mu}$, and $b_j = D_1 v_j q_j^{\mu}$. Equations (5.15) and (5.16) give exact prefix and suffix sums: $a_0 + a_1 + a_2 = 1$, $a_0 + a_1 = t_1^g$, $a_0 = t_2^g$; $A_0 + A_1 + A_2 = 1$, $A_0 + A_1 = s_1^d$, $A_0 = s_2^d$; $b_2 = (1 - t_1)^g$, $b_1 + b_2 = (1 - t_2)^g$; and $B_2 = (1 - s_1)^d$, $B_1 + B_2 = (1 - s_2)^d$. Substituting these differences into the layer normalization $\frac{1}{2} = \sum_{0\text{-cells}} T_{0 i j} = D_0^{-1} (A_0 (a_0 + a_1 + a_2) + A_1 (a_0 + a_1) + A_2 a_0)$ and $\frac{1}{2} = \sum_{1\text{-cells}} T_{1 i j} = D_1^{-1} (B_1 b_2 + B_2 (b_1 + b_2))$ yields
+\begin{equation}
+\frac{D_0}{2} = s_2^d + (s_1^d - s_2^d) t_1^g + (1 - s_1^d) t_2^g = N_6(s_1, s_2, t_1, t_2), \qquad
+\frac{D_1}{2} = D_6(s_1, s_2, t_1, t_2). \tag{5.17}
+\end{equation}
+
+Moreover, eliminating $v_1$ between $a_1 = D_0 v_1 s_1^{\mu} = t_1^g - t_2^g$ and $b_1 = D_1 v_1 (1 - s_1)^{\mu} = (1 - t_2)^g - (1 - t_1)^g$ gives $((1 - s_1) / s_1)^{1 - d} = (D_0 / D_1)((1 - t_2)^g - (1 - t_1)^g) / (t_1^g - t_2^g)$, whose logarithm is the first equation of (4.15) (noting that for $x = 1 - s_1$, $\sigma(\ell(x)) = x$, so $\psi_g(\ell(1 - t_1), \ell(1 - t_2)) = \log(((1 - t_2)^g - (1 - t_1)^g) / (t_1^g - t_2^g))$); similarly eliminating $v_2$, $u_1$, and $u_2$ gives the remaining three equations of (4.15). Hence $(s_1, s_2, t_1, t_2)$ satisfies $\mathrm{Stat}_{P_6}(g, d)$ and $D_0 D_1 / 4 = \Phi_{g, d}^{P_6}(s_1, s_2, t_1, t_2)$. By Lemma~4.3(2), $D_0 D_1 / 4 > \Phi_{g, d}^{P_4}(1 - 1 / (2 \alpha), 1 - 1 / (2 \beta))$, contradicting (5.3).
+
+Suppose next that $(M, N) = (3, 2)$ (the case $(2, 3)$ follows by transposing $T$ and swapping $g \leftrightarrow d$). The strictly increasing suffix sizes $|S_0| < |S_1| < |S_2|$ in $\{0, 1, 2\}$ are forced to be $(0, 1, 2)$, the unique $P_3$ pattern with $0$-cells $\{(0, 0), (0, 1), (1, 0)\}$ and $1$-cells $\{(1, 1), (2, 0), (2, 1)\}$, so $p_0 = 0 < p_1 < p_2 = 1$ and $0 < q_0 < q_1 < 1$. Set $s_1 = 1 - q_0$, $s_2 = 1 - q_1$ ($0 < s_2 < s_1 < 1$), and $t_1 = 1 - p_1 \in (0, 1)$. Then (5.15)--(5.16) give $A_0 + A_1 = s_1^d$, $A_0 = s_2^d$, $a_0 + a_1 = 1$, $a_0 = t_1^g$, $B_2 = (1 - s_1)^d$, $B_1 + B_2 = (1 - s_2)^d$, $b_0 + b_1 = 1$, and $b_1 = (1 - t_1)^g$, whence $D_0 / 2 = A_0 (a_0 + a_1) + A_1 a_0 = N_3(s_1, s_2, t_1)$, $D_1 / 2 = B_2 (b_0 + b_1) + B_1 b_1 = D_3(s_1, s_2, t_1)$, and eliminating $v_0, v_1, u_1$ yields $\mathrm{Stat}_{P_3}(g, d)$ in (4.14). By Lemma~4.3(1), $D_0 D_1 / 4 = \Phi_{g, d}^{P_3}(s_1, s_2, t_1) > \Phi_{g, d}^{P_4}(1 - 1 / (2 \alpha), 1 - 1 / (2 \beta))$, again contradicting (5.3).
+\end{proof}
+
+\subsection{\texorpdfstring{Exact $2 \times 2$ classification}{Exact 2 x 2 classification}}
+
+\begin{lemma}[Classification of $2 \times 2$ KKT tables]
+Let $T \in \mathcal{T}_{2, 2}$ be strictly reduced with $(X(T), Y(T)) \in \Omega$ and $|\mathcal{S}_{\mathrm{mix}}(T)| \le 1$, and suppose $T$ satisfies (5.2) with $\lambda = \lambda(\alpha, \beta)$ and $\mu = \mu(\alpha, \beta)$, where $\alpha = F^{-1}(Y(T))$ and $\beta = F^{-1}(X(T))$. Then either $T_{a i j} = W_{\alpha, \beta}(a, 1 - a, i, j)$ for all $a, i, j$, or $T_{a i j} = W^{\mathrm{dual}}_{\alpha, \beta}(a, 1 - a, 1 - i, 1 - j)$ for all $a, i, j$.
+\end{lemma}
+
+\begin{proof}
+Every cell has $w_{i j} > 0$, $(0, 0)$ cannot be a pure $1$-cell (else staircase separation would force all four cells to be $1$-cells, contradicting $\sum T_{0 i j} = 1 / 2$), and $(1, 1)$ cannot be a pure $0$-cell (symmetrically).
+
+\emph{Case 1: $(0, 0)$ is mixed.} Then $(0, 1)$, $(1, 0)$, and $(1, 1)$ are all pure $1$-cells by staircase separation, so $p_1 = q_1 = 1$ and $p_0, q_0 \in (0, 1)$. Because $T_{1 i j} > 0$ on all four cells, (5.2) gives $w_{i j} = D_1 u_i v_j p_i^{\lambda} q_j^{\mu}$ everywhere. Summing over $j = 0, 1$ and dividing by $u_i > 0$ gives $p_0^{-\lambda} = D_1 (v_0 q_0^{\mu} + v_1) = p_1^{-\lambda} = 1$, contradicting $p_0 \in (0, 1)$ and $\lambda > 0$.
+
+\emph{Case 2: $(1, 1)$ is mixed.} The layer-and-index reversal $Q_{a i j} = T_{1 - a, 1 - i, 1 - j}$ (swapping $D_0 \leftrightarrow D_1$) reduces this immediately to Case 1.
+
+\emph{Case 3: $(1, 0)$ is mixed (and symmetrically $(0, 1)$ is mixed by transposition).} Then $(0, 0)$ is a pure $0$-cell, $(1, 1)$ is a pure $1$-cell, and $(0, 1)$ is pure since $|\mathcal{S}_{\mathrm{mix}}(T)| \le 1$. If $(0, 1)$ is a pure $0$-cell, then $p_0 = 0$, $p_1 \in (0, 1)$, and $0 < q_0 < q_1 < 1$. On column $1$, $v_1 (1 - q_1) = T_{0 0 1} = w_{0 1} = D_0 u_0 v_1 (1 - q_1)^{\mu}$ and $v_1 q_1 = T_{1 1 1} = w_{1 1} = D_1 u_1 v_1 p_1^{\lambda} q_1^{\mu}$, giving $D_0 u_0 = (1 - q_1)^{1 - \mu}$ and $D_1 u_1 p_1^{\lambda} = q_1^{1 - \mu}$. On column $0$, both $T_{0 0 0} > 0$ and $T_{1 1 0} > 0$ hold, so $w_{0 0} = D_0 u_0 v_0 (1 - q_0)^{\mu} = v_0 (1 - q_1)^{1 - \mu} (1 - q_0)^{\mu}$ and $w_{1 0} = D_1 u_1 v_0 p_1^{\lambda} q_0^{\mu} = v_0 q_1^{1 - \mu} q_0^{\mu}$. Adding $w_{0 0} + w_{1 0} = v_0$ and dividing by $v_0 > 0$ yields
+\begin{equation}
+1 = (1 - q_1)^{1 - \mu} (1 - q_0)^{\mu} + q_1^{1 - \mu} q_0^{\mu}
+< (1 - \mu)(1 - q_1) + \mu (1 - q_0) + (1 - \mu) q_1 + \mu q_0 = 1 \tag{5.18}
+\end{equation}
+
+by strict weighted AM--GM since $\mu \in (0, 1)$ and $q_0 \neq q_1$, a contradiction. If instead $(0, 1)$ is a pure $1$-cell, the reversal $Q_{a i j} = T_{1 - a, 1 - i, 1 - j}$ followed by transposition (swapping $\lambda \leftrightarrow \mu$) reduces to the subcase just refuted.
+
+\emph{Case 4: All four cells of $T$ are pure.} The strictly increasing row suffix sizes $|S_0| < |S_1|$ in $\{0, 1, 2\}$ leave only three pairs: $(0, 2)$ (ruled out because columns $0$ and $1$ both have support $\{1\}$, contradicting $q_0 < q_1$), $(0, 1)$, and $(1, 2)$. For $(0, 1)$, the $0$-cells are $(0, 0), (0, 1), (1, 0)$ and the sole $1$-cell is $(1, 1)$, so $T_{1 1 1} = 1 / 2$ and $T_{1 0 0} = T_{1 0 1} = T_{1 1 0} = 0$. Write $b' = u_1 = T_{0 1 0} + 1 / 2 \in [1 / 2, 1]$ and $a' = v_1 = T_{0 0 1} + 1 / 2 \in [1 / 2, 1]$; then $T_{0 1 0} = b' - 1 / 2$, $T_{0 0 1} = a' - 1 / 2$, $T_{0 0 0} = 1 / 2 - (a' - 1 / 2) - (b' - 1 / 2) = 3 / 2 - a' - b'$, $X(T) = F(b')$, and $Y(T) = F(a')$. Since $F$ is injective on $[1 / 2, 1]$, $b' = F^{-1}(X(T)) = \beta$ and $a' = F^{-1}(Y(T)) = \alpha$, so $T_{a i j} = W_{\alpha, \beta}(a, 1 - a, i, j)$ identically. Finally, for $(1, 2)$, the reversal $Q_{a i j} = T_{1 - a, 1 - i, 1 - j}$ falls into $(0, 1)$, giving $T_{a i j} = W_{\alpha, \beta}(1 - a, a, 1 - i, 1 - j) = W^{\mathrm{dual}}_{\alpha, \beta}(a, 1 - a, 1 - i, 1 - j)$.
+\end{proof}
+
+\subsection{Proofs of Theorems 1.2, 1.3, and 1.4}
+
+\begin{proof}[Proof of Theorem~1.2]
+First we prove $\mathcal{J}(T) \ge 0$ for every $T \in \mathcal{T}_{M, N}$ and all $M, N \ge 1$, by strong induction on $M + N$. Let $T^* \in \mathcal{T}_{M, N}$ minimize $\mathcal{J}$ on $\mathcal{T}_{M, N}$, and assume for contradiction that $\mathcal{J}(T^*) < 0$. If $T^*$ has a zero row/column or two rows/columns with equal posterior, dropping or merging via (2.6) produces $T'$ with smaller dimension sum and $\mathcal{J}(T') \le \mathcal{J}(T^*) < 0$, contradicting the induction hypothesis; after sorting, $T^*$ is strictly reduced. By Lemma~5.2, $(X(T^*), Y(T^*)) \in \Omega$, so Lemma~5.1 applies. If $M + |\mathcal{S}_{\mathrm{mix}}(T^*)| \ge 4$ or $N + |\mathcal{S}_{\mathrm{mix}}(T^*)| \ge 4$, Lemma~5.3 drops $M$ or $N$ by $1$ without changing $\mathcal{J}(T^*) < 0$, again contradicting the induction hypothesis. Thus $M + |\mathcal{S}_{\mathrm{mix}}(T^*)| \le 3$ and $N + |\mathcal{S}_{\mathrm{mix}}(T^*)| \le 3$. Lemma~5.4 excludes $(M, N) \in \{(3, 3), (3, 2), (2, 3)\}$, forcing $M = N = 2$, and Lemma~5.5 identifies $T^*$ with $W_{\alpha, \beta}$ or its dual, for which $\mathcal{J}(T^*) = 0$, a contradiction. Hence $Z(T) \ge f(X(T), Y(T))$ for every half-erasure table $T$, and therefore $z \ge f(x, y)$ for every $(x, y, z) \in \mathcal{W}_{1/2}$ by Section~2.3.
+
+For any $\alpha, \beta \in [1 / 2, 1]$, putting $x = F(\beta)$ and $y = F(\alpha)$ gives $f(x, y) = G(F^{-1}(F(\alpha)),\allowbreak F^{-1}(F(\beta))) = \allowbreak G(\alpha, \beta)$ by Theorem~1.1, so every $z$ with $(x, y, z) \in \mathcal{W}_{1/2}$ satisfies $z \ge G(\alpha, \beta)$, while Lemma~3.1 gives $(x, y, G(\alpha, \beta)) \in \mathcal{W}_{1/2}$ (realized by $W_{\alpha, \beta}$ whenever $\alpha \beta \le 1 / 2$). Thus $z_{1/2}(F(\beta), F(\alpha)) = G(\alpha, \beta)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~1.3]
+Let $P$ be any reduced finite extension of $Q_{1/2}$ on $\{0, 1\}^2 \times \mathcal{C} \times \mathcal{D}$ with $\tau(P) = (F(\beta), F(\alpha), G(\alpha, \beta))$, where $\alpha, \beta \in (1 / 2, 1)$ and $\alpha \beta < 1 / 2$. Choosing bijections to $\{0, \ldots, M - 1\}$ and $\{0, \ldots, N - 1\}$ and sorting the positive, distinct row and column posteriors yields a strictly reduced table $S \in \mathcal{T}_{M, N}$ with $(X(S), Y(S)) = (F(\beta), F(\alpha)) \in \Omega$ and $\mathcal{J}(S) = 0$. By Theorem~1.2, every $Q \in \mathcal{T}_{M, N}$ satisfies $\mathcal{J}(Q) \ge 0 = \mathcal{J}(S)$, so $S$ is a global minimizer of $\mathcal{J}$ on $\mathcal{T}_{M, N}$ and Lemma~5.1 applies to $S$. We claim that $M = N = 2$ and $S$ matches $W_{\alpha, \beta}$ or its reversal, proceeding by strong induction on $M + N$ over all strictly reduced $S \in \mathcal{T}_{M, N}$ with $(X(S), Y(S)) \in \Omega$ and $\mathcal{J}(S) = 0$:
+\begin{itemize}
+\item If $M + |\mathcal{S}_{\mathrm{mix}}(S)| \le 3$ and $N + |\mathcal{S}_{\mathrm{mix}}(S)| \le 3$, then Lemma~5.4 rules out $\max(M, N) = 3$, forcing $M = N = 2$, and Lemma~5.5 concludes.
+\item Suppose for contradiction that $M + |\mathcal{S}_{\mathrm{mix}}(S)| \ge 4$ (the case $N + |\mathcal{S}_{\mathrm{mix}}(S)| \ge 4$ reduces to this by transposing $S$). Lemma~5.3 yields a nonzero $\xi \in \mathbb{R}^M$ such that $S(t)_{a i j} = (1 + t \xi_i) S_{a i j}$ preserves $X, Y, v_j, q_j$ and $\mathcal{J}(S(t)) = 0$ on $[t_-, t_+]$. Note that $S(t_+)$ preserves all row posteriors $p_i$ on its surviving positive rows (since $(1 + t_+ \xi_i)$ cancels in $r_{1 i}(t_+) / u_i(t_+)$) and preserves all column weights $v_j > 0$ and posteriors $q_j$, so deleting the rows where $1 + t_+ \xi_i = 0$ produces a \emph{strictly reduced} table $S^+ \in \mathcal{T}_{M^+, N}$ with $M^+ < M$, the exact same $N$, the exact same column posteriors $q_0 < \ldots < q_{N - 1}$, $(X(S^+), Y(S^+)) = (X(S), Y(S)) \in \Omega$, and $\mathcal{J}(S^+) = 0$. Applying the induction hypothesis to $S^+$ forces $M^+ = N = 2$ and identifies $S^+$ with either $W_{\alpha, \beta}$ (whose surviving row posteriors are $\{0, 1 / (2 \beta)\}$) or its reversal (whose surviving row posteriors are $\{1 - 1 / (2 \beta), 1\}$). Repeating the identical argument at the opposite endpoint $t = t_- < 0$ produces $S^- \in \mathcal{T}_{2, 2}$ with the \emph{same} column posteriors as $S$ and $S^+$; since $W_{\alpha, \beta}$ has column posteriors $\{0, 1 / (2 \alpha)\}$ whereas its reversal has $\{1 - 1 / (2 \alpha), 1\}$ (distinct because $q_0 = 0$ vs $q_0 > 0$), $S^+$ and $S^-$ must belong to the \emph{same} branch, so their surviving row posteriors are both contained in the \emph{same} two-element set (either $\{0, 1 / (2 \beta)\}$ or $\{1 - 1 / (2 \beta), 1\}$). Because $t_- < 0 < t_+$, the affine function $1 + t \xi_i$ cannot vanish at both $t_-$ and $t_+$, so every row $i \in \{0, \ldots, M - 1\}$ survives in $S^+$ or in $S^-$. Distinctness of $p_0, \ldots, p_{M - 1}$ therefore forces $M \le 2$; on the other hand, at least one row vanishes at $t_+$, so $2 = M^+ \le M - 1$, yielding $M \ge 3$, a contradiction. This rules out $M + |\mathcal{S}_{\mathrm{mix}}(S)| \ge 4$ completely.
+\end{itemize}
+
+Composing the sorting permutations (and, in the dual branch, the swap $0 \leftrightarrow 1$ on $\{0, 1\}$ since $1 - \mathrm{swap}(k) = k$) with the initial bijections and recalling $P(a, a, c, d) = 0$ yields the desired bijections $e_{\mathcal{C}}$ and $e_{\mathcal{D}}$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~1.4]
+Let $\mathcal{E} = \{(x, y, z) \in \mathbb{R}^3 : x, y \in [0, \log 2],\; z \ge f(x, y)\}$. If $(x, y, z) \in \mathcal{W}_{1/2}$, then $x, y \in [0, \log 2]$ by Lemma~2.1(4) and $z \ge f(x, y)$ by Theorem~1.2 (writing $x = F(F^{-1}(x))$ and $y = F(F^{-1}(y))$). Conversely, if $(x, y, z) \in \mathcal{E}$, then $(x, y, f(x, y)) \in \mathcal{W}_{1/2}$ by Theorem~1.2 and upward closure (Lemma~2.2(1)) gives $(x, y, z) \in \mathcal{W}_{1/2}$. Thus $\mathcal{W}_{1/2} = \mathcal{E}$. Because $f$ is continuous on the closed square $[0, \log 2]^2$ (Theorem~1.1), $\mathcal{E}$ is closed in $\mathbb{R}^3$. Finally, $(0, \log 2, 0), (\log 2, 0, 0) \in \mathcal{W}_{1/2}$ since $f(0, \log 2) = f(\log 2, 0) = 0$, whereas their midpoint $((\log 2) / 2, (\log 2) / 2, 0) \notin \mathcal{W}_{1/2}$ because $f((\log 2) / 2, (\log 2) / 2) > 0$, so $\mathcal{W}_{1/2}$ is not convex.
+\end{proof}
+
+\section{Stabilization, Conjecture~3, Gap Maximizer, and Section~9 Results}
+
+\subsection{Polyhedral stabilization of mutually deterministic pairs and Conjecture~3}
+
+\begin{lemma}[Polyhedral stabilization and coordinate-split witnesses]
+Let $Q$ be a joint probability mass function on a finite product $\mathcal{A} \times \mathcal{B}$ with $I(Q) = r$ and $H = H(p_a)$.
+\begin{enumerate}
+\item For every integer $n \ge 1$ and all $k, \ell \ge 0$ with $k + \ell \le n$, one has $((n - k) r, (n - \ell) r, 0) \in \mathcal{W}(Q^{\otimes n})$ and hence $((1 - k / n) r, (1 - \ell / n) r, 0) \in n^{-1} \cdot \mathcal{W}(Q^{\otimes n})$. In particular, at $n = 2$ and $k = \ell = 1$, $(r / 2, r / 2, 0) \in (1 / 2) \cdot \mathcal{W}(Q^{\otimes 2})$.
+\item If $Q$ is mutually deterministic (so $r = H$), then $\mathcal{W}^*(Q) = \{(x, y, z) \in [0, H]^2 \times \mathbb{R} : z \ge \max(0, H - x - y)\}$, and $z^*_Q(x, y) = \max(0, H - x - y)$ for all $(x, y) \in [0, H]^2$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For (1), partition $\{1, \ldots, n\}$ into three disjoint blocks of sizes $k$, $\ell$, and $n - k - \ell$, applying the single-copy point $(0, r, 0) \in \mathcal{W}(Q)$ (Lemma~2.2(3)) on the first $k$ coordinates, $(r, 0, 0) \in \mathcal{W}(Q)$ on the next $\ell$ coordinates, and $(r, r, 0) \in \mathcal{W}(Q)$ (trivial constant auxiliaries $c = d = 0$) on the remaining $n - k - \ell$ coordinates; Lemma~2.2(3) sums these to $((n - k) r, (n - \ell) r, 0) \in \mathcal{W}(Q^{\otimes n})$.
+
+For (2), denote the target polyhedron by $\mathcal{P}_H$. Lemma~2.2(4) gives $\mathcal{W}^*(Q) \subseteq \mathcal{P}_H$. Conversely, $\mathcal{W}^*(Q)$ is closed, convex, and upward closed in $z$, and contains the four extreme points $(0, 0, H)$, $(0, H, 0)$, $(H, 0, 0)$, and $(H, H, 0)$ by Lemma~2.2(3) and part (1). For any $(x, y, z) \in \mathcal{P}_H$, if $H = 0$ then $(0, 0, 0) \in \mathcal{W}^*(Q)$; if $H > 0$ and $x + y \le H$, then $(x, y, H - x - y) = (x / H)(H, 0, 0) + (y / H)(0, H, 0) + (1 - (x + y) / H)(0, 0, H) \in \mathcal{W}^*(Q)$; and if $H > 0$ and $x + y > H$, then $(x, y, 0) = ((H - y) / H)(H, 0, 0) + ((H - x) / H)(0, H, 0) + ((x + y - H) / H)(H, H, 0) \in \mathcal{W}^*(Q)$, with nonnegative weights summing to $1$. Upward closure in $z$ yields $(x, y, z) \in \mathcal{W}^*(Q)$, so $\mathcal{W}^*(Q) = \mathcal{P}_H$ and $z^*_Q(x, y) = \max(0, H - x - y)$ on $[0, H]^2$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~1.5]
+Apply Lemma~6.1 to $Q_{1/2}$, which is mutually deterministic with $r_{1/2} = H(p_a) = \log 2$: we obtain (1.13), $z^*_{1/2}(x, y) = \max(0, \log 2 - x - y)$ on $[0, \log 2]^2$, and $((\log 2) / 2, (\log 2) / 2, 0) \in (1 / 2) \cdot \mathcal{W}(Q_{1/2}^{\otimes 2}) \subseteq \mathcal{W}^*_{1/2}$, whereas $((\log 2) / 2, (\log 2) / 2, 0) \notin \mathcal{W}_{1/2}$ by Theorem~1.4. Together with $\mathcal{W}_{1/2} \subseteq \mathcal{W}^*_{1/2}$, this proves $\mathcal{W}_{1/2} \subsetneq \mathcal{W}^*_{1/2}$ and resolves Conjecture~3 affirmatively.
+\end{proof}
+
+\subsection{Unique global gap maximizer and certified rational bounds}
+
+For certified rational bounds on natural logarithms we use the rapidly converging hyperbolic arctangent Taylor series: for $|t| < 1$, writing $x = (1 + t) / (1 - t)$,
+\begin{equation}
+\log\frac{1 + t}{1 - t} = 2\sum_{k = 0}^{m - 1} \frac{t^{2 k + 1}}{2 k + 1} + R_m(t), \qquad
+0 \le \mathrm{sgn}(t) R_m(t) \le \frac{2 |t|^{2 m + 1}}{(2 m + 1)(1 - t^2)}, \tag{6.1}
+\end{equation}
+
+obtained by integrating $1 / (1 - s^2) = \sum_{k = 0}^{m - 1} s^{2 k} + s^{2 m} / (1 - s^2)$ and bounding $(1 - s^2)^{-1} \le (1 - t^2)^{-1}$ on $[0, |t|]$. At $t = 1 / 3$ ($m = 8$), (6.1) gives
+\begin{equation}
+\frac{69314707}{100000000} < \log 2 < \frac{69314719}{100000000}, \tag{6.2}
+\end{equation}
+
+and decomposing any positive rational $q = 2^k \cdot 3^{\ell} \cdot (1 + t) / (1 - t)$ with small $|t|$ encloses $\log q$ and $\eta(q) = -q \log q$ within $10^{-7}$ by pure rational arithmetic.
+
+\begin{proof}[Proof of Theorem~1.6]
+Write $\delta(x, y) = z_{1/2}(x, y) - z^*_{1/2}(x, y) = f(x, y) - \max(0, \log 2 - x - y)$ on $[0, \log 2]^2$ and $m_* = (\log 2) / 2$. Since $\mathcal{W}_{1/2} \subseteq \mathcal{W}^*_{1/2}$, we have $\delta(x, y) \ge 0$ everywhere. Let $(x, y) \in [0, \log 2]^2$ with $(x, y) \neq (m_*, m_*)$.
+\begin{itemize}
+\item \emph{Region 1 ($x + y > \log 2$).} Here $\delta(x, y) = f(x, y)$. Since $f$ is nonincreasing in each coordinate (on $\Omega$, $\partial_x f = -\lambda < 0$ and $\partial_y f = -\mu < 0$; outside $\Omega$, $f = 0$), choose $(x', y') \in [0, \log 2]^2$ with $x' \le x$, $y' \le y$, $x' + y' = \log 2$, and $(x', y') < (x, y)$ in at least one coordinate. If $(x', y') \in \Omega$, then $f(x, y) < f(x', y') = \delta(x', y') \le \delta(m_*, m_*)$ (by Region 3 below); if $(x', y') \notin \Omega$, then $f(x, y) = 0 < \delta(m_*, m_*)$.
+\item \emph{Region 2 ($x + y < \log 2$).} Here $\delta(x, y) = f(x, y) + x + y - \log 2$. Note first that every point $(u, v) \in (0, \log 2)^2$ with $u + v \le \log 2$ lies in $\Omega$: if instead $\alpha = F^{-1}(v)$ and $\beta = F^{-1}(u)$ satisfied $\alpha \beta \ge 1 / 2$, let $\bar{\beta} = 1 / (2 \alpha) \in (1 / 2, \beta]$; under $W_{\alpha, \bar{\beta}}$, conditioning on $a = 0$ gives $P(c = 1, d = 1 \mid a = 0) = 0$ while $P(c = 1 \mid a = 0) = 2 (\bar{\beta} - 1 / 2) > 0$ and $P(d = 1 \mid a = 0) = 2 (\alpha - 1 / 2) > 0$, so $I(c, d \mid a) > 0$ by Lemma~2.1(2), and (2.2) gives $u + v \ge F(\bar{\beta}) + F(\alpha) = \log 2 + I(c, d \mid a) + H(a \mid c, d) > \log 2$, a contradiction. If $x = 0$ or $y = 0$, then $\delta(x, y) = 0 < \delta(m_*, m_*)$ by Theorem~1.1. Otherwise $(x, y) \in \Omega$, where $\partial_x(f + x + y - \log 2) = 1 - \lambda > 0$ and $\partial_y(f + x + y - \log 2) = 1 - \mu > 0$ by Lemma~3.2(1); increasing $x$ to $x' = \log 2 - y \in (x, \log 2)$ yields $\delta(x, y) < \delta(x', y) \le \delta(m_*, m_*)$ by Region 3.
+\item \emph{Region 3 (Anti-diagonal $x + y = \log 2$, $x \neq m_*$).} The endpoints $x = 0$ and $x = \log 2$ satisfy $\delta = 0 < \delta(m_*, m_*)$. By symmetry $\delta(x, y) = \delta(y, x)$, assume $u = x \in (0, m_*)$. Every $(w, \log 2 - w)$ with $w \in (0, \log 2)$ lies in $\Omega$ by Region 2, so $\phi(w) = f(w, \log 2 - w)$ is differentiable on $(0, m_*)$ with $\phi'(w) = \mu(\alpha, \beta) - \lambda(\alpha, \beta)$, where $\beta = F^{-1}(w)$ and $\alpha = F^{-1}(\log 2 - w)$ satisfy $1 / 2 < \beta < \alpha < 1$ and $\alpha \beta < 1 / 2$. Set $v_1 = \beta - 1 / 2$, $v_2 = \alpha - 1 / 2$, and $c = 3 / 2 - \alpha - \beta = 1 / 2 - v_1 - v_2$, so $0 < v_1 < v_2$, $c > 0$, and $c / 2 - v_1 v_2 = (1 - 2 \alpha \beta) / 2 > 0$. Because $1 - \alpha = c + v_1$, $1 - \beta = c + v_2$, $\alpha / (\alpha - 1 / 2) = 1 + 1 / (2 v_2)$, and $\beta / (\beta - 1 / 2) = 1 + 1 / (2 v_1)$, substituting into (3.3) shows that $\mu(\alpha, \beta) - \lambda(\alpha, \beta) > 0$ is equivalent to $L(v_1) < L(v_2)$, where
+\end{itemize}
+\begin{equation}
+L(v) = \log\Bigl(1 + \frac{v}{c}\Bigr) \log\Bigl(1 + \frac{1}{2 v}\Bigr), \qquad v > 0. \tag{6.3}
+\end{equation}
+
+The involution $v \mapsto c / (2 v)$ exchanges the two factors of $L(v)$, so $L(c / (2 v)) = L(v)$. For $v \in (0, \sqrt{c / 2})$, put $A = 1 / (2 v)$ and $B = v / c$; then $0 < B < A$ and
+\begin{equation}
+v L'(v) = \frac{B}{1 + B} \log(1 + A) - \frac{A}{1 + A} \log(1 + B) > 0, \tag{6.4}
+\end{equation}
+
+because $s \mapsto ((1 + s) / s) \log(1 + s)$ has positive derivative $s^{-2}(s - \log(1 + s)) > 0$ on $(0, \infty)$. Thus $L$ is strictly increasing on $(0, \sqrt{c / 2}]$. If $v_2 \le \sqrt{c / 2}$, then $L(v_1) < L(v_2)$ directly; if $v_2 > \sqrt{c / 2}$, then $v_1 < c / (2 v_2) < \sqrt{c / 2}$ (as $v_1 v_2 < c / 2$) and $L(v_1) < L(c / (2 v_2)) = L(v_2)$. Hence $\phi'(w) > 0$ for all $w \in (0, m_*)$, proving $\delta(u, \log 2 - u) = \phi(u) < \phi(m_*) = \delta(m_*, m_*)$.
+
+Finally, for the rational enclosures (1.15), applying (6.1) and (6.2) to the rationals $a_- = 6469 / 10000$ and $a_+ = 64691 / 100000 < 647 / 1000$ yields $F(a_-) < (\log 2) / 2 < F(a_+) < F(647 / 1000)$, and strict monotonicity of $F$ yields $6469 / 10000 < \alpha_* < 64691 / 100000 < 647 / 1000$. Next, for $a \in [a_-, a_+]$ we have $a^2 < (647 / 1000)^2 < 1 / 2$, and $a \mapsto G(a, a) = 2 h(a) - (\eta(3 / 2 - 2 a) + 2 \eta(a - 1 / 2) + \eta(1 / 2))$ is strictly decreasing on $(1 / 2, 1 / \sqrt{2})$ (since $\frac{d}{da} G(a, a) = -2 \lambda(a, a) F'(a) < 0$), so $G(a_+, a_+) < G(\alpha_*, \alpha_*) < G(a_-, a_-)$. Enclosing $\eta(a_\pm)$, $\eta(1 - a_\pm)$, $\eta(3 / 2 - 2 a_\pm)$, $\eta(a_\pm - 1 / 2)$, and $\eta(1 / 2) = (\log 2) / 2$ via (6.1) yields $63 / 1000 < G(a_+, a_+)$ and $G(a_-, a_-) < 631 / 10000$, proving (1.15).
+\end{proof}
+
+\subsection{Mutually deterministic stabilization dichotomy (Section~9(a))}
+
+\begin{proof}[Proof of Theorem~1.7]
+The polyhedral identity (1.16) was proved in Lemma~6.1(2). If $H = 0$, then both $\mathcal{W}(Q)$ and $\mathcal{W}^*(Q)$ equal $\{0\} \times \{0\} \times [0, \infty)$ (by Lemma~2.2(1), (3), (4)). Suppose now that $H > 0$. Since $\sum_a p_a(a) = 1$ and $H(p_a) > 0$, no atom satisfies $p_a(a) = 1$, so there exist at least two distinct atoms with $p_a(a) > 0$. Hence the minimum positive atom $\pi_{\min} = \min \{p_a(a) : p_a(a) > 0\}$ satisfies $0 < \pi_{\min} \le 1 / 2$, which also implies $0 < -\pi_{\min} \log(1 - \pi_{\min}) \le -\frac{1}{2} \log\frac{1}{2} < H$ (since $H = \sum_{p_a(a) > 0} \eta(p_a(a)) \ge \eta(\pi_{\min}) + \eta(1 - \pi_{\min}) > -(1 - 1 + \pi_{\min}) \log(1 - \pi_{\min})$: indeed $\eta(\pi_{\min}) = -\pi_{\min} \log \pi_{\min} \ge -\pi_{\min} \log(1 - \pi_{\min})$ because $\pi_{\min} \le 1 - \pi_{\min}$, and $\eta(1 - \pi_{\min}) > 0$). Thus every $y \in (0, -\pi_{\min} \log(1 - \pi_{\min}))$ satisfies $y \in (0, H)$ and $(H - y, y, 0) \in \mathcal{W}^*(Q)$ by (1.16).
+
+Assume for contradiction that $(H - y, y, 0) \in \mathcal{W}(Q)$ for some $y \in (0, -\pi_{\min} \log(1 - \pi_{\min}))$, realized by a finite extension $P$ of $Q$ on $\mathcal{A} \times \mathcal{B} \times \mathcal{C} \times \mathcal{D}$. Let $R(a, c, d) = \sum_b P(a, b, c, d)$, $u(c) = \sum_{a, d} R(a, c, d)$, and $v(d) = \sum_{a, c} R(a, c, d)$. First, $I(c, d) = 0$ implies $\sum_a R(a, c, d) = u(c) v(d)$ for all $(c, d)$ by Lemma~2.1(2). Second, by Lemma~2.1(4), $I(a, b \mid c) = H(a \mid c) = H - y$ and $I(a, b \mid d) = H(a \mid d) = y$, so $(H - y) + y + 0 - H = 0$; by the identity (2.2), we obtain $I(c, d \mid a) = 0$ and $H(a \mid c, d) = 0$. The condition $H(a \mid c, d) = 0$ means that for each pair $(c, d)$ with $u(c) v(d) > 0$, there is a \emph{unique} $a = \phi(c, d) \in \mathcal{A}$ such that $R(a, c, d) > 0$, and then $R(a, c, d) = u(c) v(d)$. The condition $I(c, d \mid a) = 0$ means that for each $a$ with $p_a(a) > 0$, the conditional distribution $R(a, c, d) / p_a(a)$ factors as $U_a(c) V_a(d)$ (Lemma~2.1(2)). Setting $\mathcal{C}_a = \{c : u(c) > 0 \text{ and } U_a(c) > 0\}$ and $\mathcal{D}_a = \{d : v(d) > 0 \text{ and } V_a(d) > 0\}$, the support $\{R(a, \cdot, \cdot) > 0\}$ is the combinatorial rectangle $\mathcal{C}_a \times \mathcal{D}_a$, with total masses $S_a = \sum_{c \in \mathcal{C}_a} u(c) > 0$, $T_a = \sum_{d \in \mathcal{D}_a} v(d) > 0$, and
+\begin{equation}
+p_a(a) = \sum_{c \in \mathcal{C}_a, d \in \mathcal{D}_a} R(a, c, d)
+= \sum_{c \in \mathcal{C}_a} u(c) \sum_{d \in \mathcal{D}_a} v(d) = S_a T_a. \tag{6.5}
+\end{equation}
+
+Moreover, these rectangles $\{\mathcal{C}_a \times \mathcal{D}_a : p_a(a) > 0\}$ partition $\mathcal{C}_+ \times \mathcal{D}_+$, where $\mathcal{C}_+ = \{c : u(c) > 0\}$ and $\mathcal{D}_+ = \{d : v(d) > 0\}$. If every $d \in \mathcal{D}_+$ belonged to only one set $\mathcal{D}_a$, then $a$ would be a deterministic function of $d$, forcing $y = H(a \mid d) = 0$, a contradiction. Hence there exist $d_0 \in \mathcal{D}_+$ and two distinct atoms $a_1 \neq a_2$ with $p_a(a_1), p_a(a_2) > 0$ and $d_0 \in \mathcal{D}_{a_1} \cap \mathcal{D}_{a_2}$. Disjointness of $\mathcal{C}_{a_1} \times \mathcal{D}_{a_1}$ and $\mathcal{C}_{a_2} \times \mathcal{D}_{a_2}$ then implies $\mathcal{C}_{a_1} \cap \mathcal{C}_{a_2} = \emptyset$, so $S_{a_1} + S_{a_2} \le \sum_{c \in \mathcal{C}_+} u(c) = 1$, and in particular $S_{a_1} \le 1 - S_{a_2} \le 1 - S_{a_2} T_{a_2} = 1 - p_a(a_2) \le 1 - \pi_{\min} < 1$. Finally, for each $d \in \mathcal{D}_{a_1}$, the conditional mass of $a_1$ given $d$ is $\sum_c R(a_1, c, d) / v(d) = \sum_{c \in \mathcal{C}_{a_1}} u(c) = S_{a_1}$, so keeping only the nonnegative $a_1$-summand in $H(a \mid d) = \sum_{d \in \mathcal{D}_+} v(d) \sum_a \eta(R(a, \cdot, d) / v(d))$ gives
+\begin{equation}
+y = H(a \mid d) \ge \sum_{d \in \mathcal{D}_{a_1}} v(d)\, \eta(S_{a_1})
+= T_{a_1} S_{a_1} \log\frac{1}{S_{a_1}}
+= -p_a(a_1) \log S_{a_1}
+\ge -\pi_{\min} \log(1 - \pi_{\min}), \tag{6.6}
+\end{equation}
+
+since $p_a(a_1) \ge \pi_{\min}$ and $-\log S_{a_1} \ge -\log(1 - \pi_{\min}) > 0$. This contradicts $y < -\pi_{\min} \log(1 - \pi_{\min})$ and shows $(H - y, y, 0) \notin \mathcal{W}(Q)$, hence also $\mathcal{W}(Q) \neq \mathcal{W}^*(Q)$.
+\end{proof}
+
+\subsection{Flat low-parameter erasure envelope (Claim~6)}
+
+\begin{proof}[Proof of Theorem~1.8]
+For $p \in (0, 1 / 4]$, one has $p > 0$ and $1 - 2 p \ge 1 / 2 > 0$, so $Q_p$ is a joint probability mass function on $\{0, 1\}^2$. Its marginals are both $(p, 1 - p)$, and $I(Q_p) = 2 h(p) - (2 \eta(p) + \eta(1 - 2 p)) = 2 \eta(1 - p) - \eta(1 - 2 p) = r_p$, which equals $2 h(p) - h(2 p) - 2 p \log 2$ by $\eta(2 p) = 2 \eta(p) - 2 p \log 2$. To realize $(0, 0, 0) \in \mathcal{W}_p$, set $q = (1 - \sqrt{1 - 4 p}) / 2 \in (0, 1 / 2]$, so $q (1 - q) = p$ and $(1 - q)^2 + q^2 = 1 - 2 p$. Take independent binary variables $c, d \in \{0, 1\}$ with distribution $B(0) = 1 - q$, $B(1) = q$, and define deterministic functions $a = \phi(c, d)$ and $b = \phi(d, c)$ where $\phi(0, 1) = 0$ and $\phi(u, v) = 1$ otherwise. Then:
+\begin{itemize}
+\item $(a, b) = (0, 0)$ is impossible; $(a, b) = (0, 1)$ occurs precisely at $(c, d) = (0, 1)$ with mass $(1 - q) q = p$; $(a, b) = (1, 0)$ occurs precisely at $(c, d) = (1, 0)$ with mass $q (1 - q) = p$; and $(a, b) = (1, 1)$ occurs at $(0, 0)$ and $(1, 1)$ with mass $(1 - q)^2 + q^2 = 1 - 2 p$.
+\item Conditioned on $c = 0$, $b = \phi(d, 0) = 1$ is constant; conditioned on $c = 1$, $a = \phi(1, d) = 1$ is constant. Thus $I(a, b \mid c) = 0$, and symmetrically $I(a, b \mid d) = 0$, while independence of $c$ and $d$ gives $I(c, d) = 0$.
+\end{itemize}
+
+Hence $(0, 0, 0) \in \mathcal{W}_p$. Applying the erasure-flag interpolation in the proof of Lemma~2.2(2) first to $d$ (with $s = 1 - y / r_p \in [0, 1]$, since $r_p = I(Q_p) > 0$) yields $(0, y, 0) \in \mathcal{W}_p$ for every $y \in [0, r_p]$, and applying it second to $c$ (with $s = 1 - x / r_p \in [0, 1]$) yields $(x, y, 0) \in \mathcal{W}_p \subseteq \mathcal{W}^*_p$ for all $(x, y) \in [0, r_p]^2$. Upward closure (Lemma~2.2(1)) and nonnegativity of all coordinates on $\mathcal{W}_p$ and $\mathcal{W}^*_p$ yield $z_p(x, y) = z^*_p(x, y) = 0$ on $[0, r_p]^2$ and (1.17).
+\end{proof}
+
+\subsection{\texorpdfstring{Erasure-conditioned transfer and non-stabilization for $p \in [497 / 1000, 1 / 2]$}{Erasure-conditioned transfer and non-stabilization for p in [497 / 1000, 1 / 2]}}
+
+\begin{lemma}[Erasure-conditioned lower bound for $\mathcal{W}_p$]
+Let $p \in [497 / 1000, 1 / 2)$ and let $(x, y, z) \in \mathcal{W}_p$ satisfy $x + \eta(1 - 2 p) \le 2 p \log 2$ and $y + \eta(1 - 2 p) \le 2 p \log 2$. Then
+\begin{equation}
+z \ge 2 p\, f\Bigl(\frac{x + \eta(1 - 2 p)}{2 p},\, \frac{y + \eta(1 - 2 p)}{2 p}\Bigr)
+- h(1 - 2 p). \tag{6.7}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Set $\varepsilon = 1 - 2 p \in (0, 3 / 500]$. Let $P$ on $\{0, 1\}^2 \times \mathcal{C} \times \mathcal{D}$ be any finite extension of $Q_p$ with $\tau(P) = (x, y, z)$. Since $Q_p(0, 0) = 0$, we have $P(0, 0, c, d) = 0$ everywhere, so the conditioned non-erasure distribution
+\begin{equation}
+P'(a, b, c, d) = \begin{cases}
+0, & (a, b) = (1, 1), \\
+P(a, b, c, d) / (2 p), & (a, b) \neq (1, 1)
+\end{cases} \tag{6.8}
+\end{equation}
+
+is a valid finite extension of $Q_{1/2}$. Write $\tau(P') = (x', y', z') \in \mathcal{W}_{1/2}$. By Theorem~1.4, $x', y' \in [0, \log 2]$ and $z' \ge f(x', y')$. We compare $(x', y', z')$ with $(x, y, z)$ in two steps:
+
+\emph{Step 1 ($2 p x' \le x + \eta(\varepsilon)$ and $2 p y' \le y + \eta(\varepsilon)$).} For each $c \in \mathcal{C}$, put $s_c = \sum_d P(1, 0, c, d)$, $b_c = \sum_d P(0, 1, c, d)$, $r_c = \sum_d P(1, 1, c, d)$, $q_c = s_c + b_c$, and $w_c = q_c + r_c$, so $\sum_c q_c = 2 p = 1 - \varepsilon$ and $\sum_c r_c = \varepsilon$. Scaling out $1 / (2 p)$ gives $2 p x' = \sum_c (\eta(s_c) + \eta(b_c) - \eta(q_c))$, whereas canceling $\eta(s_c)$ and $\eta(b_c)$ in $I_P(a, b \mid c)$ yields $x = \sum_c (\eta(s_c + r_c) + \eta(b_c + r_c) - \eta(r_c) - \eta(w_c))$. On each fiber $c$ with $r_c > 0$ (fibers with $r_c = 0$ vanish identically in $2 p x' - x$), applying $\eta(u) - \eta(u + r_c) = u \log((u + r_c) / u) + r_c \log(u + r_c)$ to $u \in \{s_c, b_c, q_c\}$ gives
+\begin{equation}
+\begin{aligned}
+\bigl(\eta(s_c) + \eta(b_c) - \eta(q_c)\bigr)
+&- \bigl(\eta(s_c + r_c) + \eta(b_c + r_c) - \eta(r_c) - \eta(w_c)\bigr) \\
+&= \left[s_c \log\frac{s_c + r_c}{s_c} + b_c \log\frac{b_c + r_c}{b_c}
+- q_c \log\frac{w_c}{q_c}\right] \\
+&\quad + r_c \log\frac{(s_c + r_c)(b_c + r_c)}{w_c r_c}.
+\end{aligned} \tag{6.9}
+\end{equation}
+
+By the log-sum inequality, $s_c \log((s_c + r_c) / s_c) + b_c \log((b_c + r_c) / b_c) \le q_c \log((w_c + r_c) / q_c)$ (when $q_c > 0$; trivially $0$ when $q_c = 0$), so the bracketed term in (6.9) is at most $q_c \log((w_c + r_c) / w_c) \le q_c r_c / w_c \le r_c$. For the second term, $w_c (q_c + 4 r_c) - 4 (s_c + r_c)(b_c + r_c) = (s_c - b_c)^2 + r_c q_c \ge 0$ gives $(s_c + r_c)(b_c + r_c) / w_c \le (q_c + 4 r_c) / 4$, and applying $r_c \log(A_c / r_c) \le A_c - r_c$ with $A_c = (q_c + 4 r_c) \varepsilon / (1 + 3 \varepsilon)$ gives
+\begin{equation}
+r_c \log\frac{q_c + 4 r_c}{4 r_c}
+\le r_c \log\frac{1 + 3 \varepsilon}{4 \varepsilon}
++ \frac{(q_c + 4 r_c) \varepsilon}{1 + 3 \varepsilon} - r_c. \tag{6.10}
+\end{equation}
+
+Since $\sum_c (q_c + 4 r_c) = (1 - \varepsilon) + 4 \varepsilon = 1 + 3 \varepsilon$, summing the two bounds over all $c \in \mathcal{C}$ (including $r_c = 0$, where $A_c \ge 0$) yields
+\begin{equation}
+2 p x' - x
+\le \varepsilon \log\frac{1 + 3 \varepsilon}{4 \varepsilon} + \varepsilon
+= \eta(\varepsilon) + \varepsilon\Bigl(1 + \log\frac{1 + 3 \varepsilon}{4}\Bigr)
+\le \eta(\varepsilon), \tag{6.11}
+\end{equation}
+
+because $(1 + 3 \varepsilon) / 4 \le 509 / 2000 < 1 / 3 < e^{-1}$ (as $1 + \log(509 / 2000) < 0$). Symmetrically, $2 p y' \le y + \eta(\varepsilon)$.
+
+\emph{Step 2 ($2 p z' \le z + h(1 - 2 p)$ for all $p \in (0, 1 / 2)$).} Define the binary erasure indicator distribution $E$ on $\mathcal{C} \times \mathcal{D} \times \{0, 1\}$ by $E(c, d, 0) = P(1, 0, c, d) + P(0, 1, c, d)$ and $E(c, d, 1) = P(1, 1, c, d)$. Then $E$ is a joint probability mass function whose $e$-marginal is $(2 p, 1 - 2 p)$ with entropy $H(e) = h(1 - 2 p)$, whose $(c, d)$-marginal equals the $(c, d)$-marginal of $P$ (mutual information $z$), and whose $e = 0$ conditional distribution equals the $(c, d)$-marginal of $P'$ (mutual information $z'$). By Lemma~2.1(3), $I_E(c, d \mid e) = 2 p z' + (1 - 2 p) I_E(c, d \mid e = 1) \ge 2 p z'$. On the other hand, expanding Shannon entropies verifies the exact polynomial identity
+\begin{equation}
+I_E(c, d) + H(e) - I_E(c, d \mid e)
+= I_E(c, e) + I_E(d, e) + \bigl(H(c, d, e) - H(c, d)\bigr). \tag{6.12}
+\end{equation}
+
+All three terms on the right-hand side of (6.12) are nonnegative: $I_E(c, e) \ge 0$ and $I_E(d, e) \ge 0$ by Lemma~2.1(2), and $H(c, d, e) - H(c, d) = \sum_{c, d} (\eta(E(c, d, 0)) + \eta(E(c, d, 1)) - \eta(E(c, d, 0) + E(c, d, 1))) \ge 0$ by subadditivity of $\eta$. Hence $2 p z' \le I_E(c, d \mid e) \le z + h(1 - 2 p)$.
+
+\emph{Step 3 (Conclusion).} From Step 1 we have $x' \le (x + \eta(1 - 2 p)) / (2 p) \le \log 2$ and $y' \le (y + \eta(1 - 2 p)) / (2 p) \le \log 2$. Because $f$ is coordinatewise nonincreasing on $[0, \log 2]^2$, Step 2 and $z' \ge f(x', y')$ yield $z \ge 2 p z' - h(1 - 2 p) \ge 2 p f(x', y') - h(1 - 2 p) \ge 2 p f((x + \eta(1 - 2 p)) / (2 p), (y + \eta(1 - 2 p)) / (2 p)) - h(1 - 2 p)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~1.9]
+Fix $p \in [497 / 1000, 1 / 2]$. Then $Q_p$ is a joint probability mass function with $I(Q_p) = r_p$, and when $p < 1 / 2$ both $Q_p(1, 0) = p > 0$ and $Q_p(1, 1) = 1 - 2 p > 0$, so $Q_p$ is not mutually deterministic. By Lemma~6.1(1), $(r_p / 2, r_p / 2, 0) \in (1 / 2) \cdot \mathcal{W}(Q_p^{\otimes 2}) \subseteq \mathcal{W}^*_p$; since every element of $\mathcal{W}^*_p$ has $z \ge 0$, it follows that $z^*_p(r_p / 2, r_p / 2) = 0$.
+
+Define $x_{\mathrm{eff}}(p) = (r_p / 2 + \eta(1 - 2 p)) / (2 p)$. By (1.7), the numerator simplifies to $\eta(1 - p) + \eta(1 - 2 p) / 2$, whose derivative on $(497 / 1000, 1 / 2)$ is $\log(1 - p) + 1 + \log(1 - 2 p) + 1 = \log((1 - p)(1 - 2 p)) + 2 < 0$ (since $(1 - p)(1 - 2 p) \le (503 / 1000)(3 / 500) = 1509 / 500000 < 1 / 9 < e^{-2}$), so $\eta(1 - p) + \eta(1 - 2 p) / 2 \le \eta(503 / 1000) + \eta(3 / 500) / 2$, while $2 p \ge 497 / 500$ and $h(1 - 2 p) \le h(3 / 500)$ (as $0 \le 1 - 2 p \le 3 / 500 < 1 / 2$). Certified rational bounds via (6.1) and (6.2) give:
+\begin{equation}
+\begin{aligned}
+F\bigl(\frac{33}{50}\bigr) &> \frac{365545}{1000000}, &
+G\bigl(\frac{33}{50}, \frac{33}{50}\bigr) &> \frac{40405}{1000000}, \\
+\eta\bigl(\frac{503}{1000}\bigr) &< \frac{3456441}{10000000}, &
+\eta\bigl(\frac{3}{500}\bigr) &< \frac{3837}{125000}, &
+\eta\bigl(\frac{497}{500}\bigr) &< \frac{2991}{500000}.
+\end{aligned} \tag{6.13}
+\end{equation}
+
+Therefore
+\[
+x_{\mathrm{eff}}(p) \le \frac{\eta(503 / 1000) + \eta(3 / 500) / 2}{497 / 500}
+  < \frac{363172}{1000000} < \frac{365545}{1000000} < F\bigl(\frac{33}{50}\bigr) < \log 2,
+\]
+and
+\begin{equation}
+\begin{aligned}
+c(p) &= 2 p\, G\bigl(\frac{33}{50}, \frac{33}{50}\bigr) - h(1 - 2 p) \\
+&> \frac{497}{500} \cdot \frac{40405}{1000000} - \Bigl(\frac{3837}{125000} + \frac{2991}{500000}\Bigr)
+= \frac{348457}{100000000} > \frac{3}{1000}.
+\end{aligned} \tag{6.14}
+\end{equation}
+
+(Note that $(33 / 50)^2 = 1089 / 2500 < 1 / 2$.) For every $(x, y, z) \in \mathcal{W}_p$, if $p < 1 / 2$ and $x, y$ lie in the open neighborhood $U_p = \{u \in \mathbb{R} : (u + \eta(1 - 2 p)) / (2 p) < F(33 / 50)\}$ of $r_p / 2$, Lemma~6.2 and coordinatewise monotonicity of $f$ yield $z \ge 2 p\, f(F(33 / 50), F(33 / 50)) - h(1 - 2 p) = 2 p\, G(33 / 50, 33 / 50) - h(1 - 2 p) = c(p) > 3 / 1000$ (and the same holds directly at $p = 1 / 2$ from Theorem~1.4 since $(\log 2) / 2 < F(33 / 50)$ and $h(0) = 0$). Specializing to $x = y = r_p / 2$ (and noting $\{z : (r_p / 2, r_p / 2, z) \in \mathcal{W}_p\}$ is nonempty because $(r_p / 2, r_p / 2, H(p_a)) \in \mathcal{W}_p$ by diluting $(0, 0, H(p_a))$ with $(r_p, r_p, 0)$) establishes (1.18). Moreover, the open box $U_p \times U_p \times (-\infty, 3 / 1000)$ is an open neighborhood of $(r_p / 2, r_p / 2, 0)$ completely disjoint from $\mathcal{W}_p$, so $(r_p / 2, r_p / 2, 0) \in \mathcal{W}^*_p \setminus \mathrm{cl}(\mathcal{W}_p)$. Combined with $\mathrm{cl}(\mathcal{W}_p) \subseteq \mathcal{W}^*_p$ (Lemma~2.2(3)), this proves $\mathrm{cl}(\mathcal{W}_p) \subsetneq \mathcal{W}^*_p$ and $\mathcal{W}_p \neq \mathcal{W}^*_p$.
+\end{proof}
+
+\section{Numerical Profiles, Open Problems, and Formal Verification}
+
+\subsection{\texorpdfstring{Numerical profiles along the diagonal and the high-$p$ continuum}{Numerical profiles along the diagonal and the high-p continuum}}
+
+Table~\ref{tab:diag} records the exact natural-logarithm diagonal profile of the half-erasure lower envelope $z_{1/2}(x, x) = G(\alpha, \alpha)$, the stabilized polyhedral envelope $z^*_{1/2}(x, x) = \max(0, \log 2 - 2 x)$, the stabilization gap $\delta(x, x) = z_{1/2}(x, x) - z^*_{1/2}(x, x)$, and the negative partial derivative $-\partial_x z_{1/2}(x, x) = \lambda(\alpha, \alpha)$ as $\alpha$ ranges from $1 / 2$ ($x = 0$) through the unique global gap maximizer $\alpha_* =\allowbreak 0.646907686670$ ($x = (\log 2) / 2 =\allowbreak 0.346573590280$) and the curved-to-flat boundary value $\alpha = 1 / \sqrt{2} =\allowbreak 0.707106781187$ at $x = F(1 / \sqrt{2}) =\allowbreak 0.427602982498$ (where $2 x - \log 2 =\allowbreak 0.162058784435$) up to $\alpha = 1$ ($x = \log 2 =\allowbreak 0.693147180560$).
+
+\begin{table}[htbp]
+\centering
+\caption{Diagonal profile of $z_{1/2}(x, x)$, $z^*_{1/2}(x, x)$, the stabilization gap, and $-\partial_x z_{1/2}(x, x)$ (in nats, rounded to $6$ decimals).}
+\label{tab:diag}
+\small
+\setlength{\tabcolsep}{6pt}
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+$\alpha$ & $x = F(\alpha)$ & $z_{1/2}(x, x)$ & $z^*_{1/2}(x, x)$ & $z_{1/2} - z^*_{1/2}$ & $-\partial_x z_{1/2}$ \\
+\midrule
+$0.500000$ & $0.000000$ & $0.693147$ & $0.693147$ & $0.000000$ & $1.000000$ \\
+$0.550000$ & $0.167550$ & $0.363615$ & $0.358047$ & $0.005567$ & $0.950881$ \\
+$0.600000$ & $0.270337$ & $0.177741$ & $0.152474$ & $0.025267$ & $0.839442$ \\
+$0.646908$ & $0.346574$ & $0.063021$ & $0.000000$ & $0.063021$ & $0.637103$ \\
+$0.660000$ & $0.365546$ & $0.040408$ & $0.000000$ & $0.040408$ & $0.551193$ \\
+$0.680000$ & $0.392987$ & $0.014582$ & $0.000000$ & $0.014582$ & $0.378033$ \\
+$0.707107$ & $0.427603$ & $0.000000$ & $0.000000$ & $0.000000$ & $0.000000$ \\
+$0.800000$ & $0.529251$ & $0.000000$ & $0.000000$ & $0.000000$ & $0.000000$ \\
+$1.000000$ & $0.693147$ & $0.000000$ & $0.000000$ & $0.000000$ & $0.000000$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:highp} compares, across $p \in [0.4970, 0.5000]$, the midpoint coordinate $r_p / 2$, the shifted coordinate $x_{\mathrm{eff}}(p) = (r_p / 2 + \eta(1 - 2 p)) / (2 p)$, the erasure binary entropy $h(1 - 2 p)$, the fixed-anchor lower bound $2 p\, G(33 / 50, 33 / 50) - h(1 - 2 p)$ certified in Theorem~1.9 (where $F(33 / 50) = 0.365546431465$ and $G(33 / 50, 33 / 50) = 0.040407580026$), and the full Lemma~6.2 lower bound $2 p\, f(x_{\mathrm{eff}}(p), x_{\mathrm{eff}}(p)) - h(1 - 2 p)$, which remains strictly positive for all $p > p_0 = 0.4965965298$ (while the fixed-anchor bound is strictly positive for all $p > 0.4966577865$). At every listed parameter, $z^*_p(r_p / 2, r_p / 2) = 0$.
+
+\begin{table}[htbp]
+\centering
+\caption{Midpoint lower bounds for $z_p(r_p / 2, r_p / 2)$ (in nats).}
+\label{tab:highp}
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+$p$ & $r_p / 2$ & $x_{\mathrm{eff}}(p)$ & $h(1 - 2 p)$ & $2 p G(\frac{33}{50}, \frac{33}{50}) - h$ & $2 p f(x_{\mathrm{eff}}, x_{\mathrm{eff}}) - h$ \\
+\midrule
+$0.4970$ & $0.330296$ & $0.363171$ & $0.036678$ & $0.003487$ & $0.006119$ \\
+$0.4975$ & $0.332554$ & $0.360850$ & $0.031479$ & $0.008726$ & $0.013988$ \\
+$0.4980$ & $0.334913$ & $0.358433$ & $0.026078$ & $0.014168$ & $0.022229$ \\
+$0.4990$ & $0.340051$ & $0.353187$ & $0.014427$ & $0.025900$ & $0.040237$ \\
+$0.4995$ & $0.342966$ & $0.350224$ & $0.007907$ & $0.032460$ & $0.050458$ \\
+$0.4999$ & $0.345691$ & $0.347464$ & $0.001903$ & $0.038496$ & $0.059973$ \\
+$0.5000$ & $0.346574$ & $0.346574$ & $0.000000$ & $0.040408$ & $0.063021$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Remarks on remaining open problems}
+
+While Theorems 1.1--1.9 completely settle Conjectures 2 and 3 and items (a) and (b) of Section~9 of \cite{CC26}, several natural questions from \cite{CC26} remain open:
+\begin{enumerate}
+\item \emph{Intermediate erasure parameters $p \in (1 / 4, 497 / 1000)$.} By Theorem~1.8 and Theorem~1.9, $z_p$ and $z^*_p$ agree (and vanish identically) on $[0, r_p]^2$ for $p \in (0, 1 / 4]$, whereas $\mathrm{cl}(\mathcal{W}_p) \subsetneq \mathcal{W}^*_p$ for all $p \in [497 / 1000, 1 / 2]$. Determining the exact threshold $p_{\mathrm{stab}} \in [1 / 4, 497 / 1000)$ at which $\mathrm{cl}(\mathcal{W}_p) = \mathcal{W}^*_p$ fails, as well as the exact closed-form surface $z_p(x, y)$ for general $p \in (1 / 4, 1 / 2)$, remains open.
+\item \emph{Higher-alphabet mutually deterministic envelopes.} Theorem~1.7 determines $\mathcal{W}^*(Q)$ and settles $\mathcal{W}(Q) \neq \mathcal{W}^*(Q)$ for every nondegenerate finite mutually deterministic $Q$, while Theorem~1.2 gives the exact unstabilized envelope $z_Q(x, y)$ for the uniform binary pair. Computing $z_Q(x, y)$ in closed form for skewed binary and uniform $k$-ary ($k \ge 3$) mutually deterministic pairs is an inviting testbed for extending our row-scaling rank reduction and Stolarsky potential hierarchy.
+\item \emph{Conjectures 1 and 4 of \cite{CC26}.} Conjecture~1 \cite[Sec.~5.3, p.~18]{CC26} (on the diagonal lower envelope $z(x, x) = 1 - h(x)$ in bits on $0 \le x \le 0.45$ for the eight-bead necklace distribution) and Conjecture~4 \cite[Sec.~8, p.~26]{CC26} (on the exact Ingleton score of the eight-bead necklace distribution) are not addressed here and remain open.
+\end{enumerate}
+
+\subsection{Formal verification in Lean 4}
+
+All definitions, intermediate lemmas, and main results (Theorems 1.1--1.9) have been formalized and machine-checked in Lean 4 using Mathlib in namespace \leandecl{Arxiv261204559}, with sole import \texttt{Mathlib.\allowbreak{}Analysis.\allowbreak{}SpecialFunctions.\allowbreak{}Pow.\allowbreak{}Deriv}. Every theorem depends strictly on the standard foundational axioms \texttt{propext}, \texttt{Classical.\allowbreak{}choice}, and \texttt{Quot.\allowbreak{}sound}, with no unproved assumptions, no custom axioms, and no reflection or native-evaluation shortcuts. Table~\ref{tab:decls} lists all public definitions and theorems in \leandecl{Arxiv261204559} in strictly ascending source-line order.
+
+{\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{2.55in}l>{\raggedright\arraybackslash}p{2.65in}@{}}
+\caption{Public declarations in \texttt{Arxiv261204559.lean}.}
+\label{tab:decls} \\
+\toprule
+Declaration & Anchor & Mathematical content \\
+\midrule
+\endfirsthead
+\toprule
+Declaration & Anchor & Mathematical content \\
+\midrule
+\endhead
+\midrule
+\multicolumn{3}{r@{}}{\emph{Continued on next page}} \\
+\endfoot
+\bottomrule
+\endlastfoot
+\leandecl{Arxiv261204559.\allowbreak{}entropyTerm} & \texttt{\#L52} & Single-term entropy $\eta(x) = -x \log x$ \\
+\leandecl{Arxiv261204559.\allowbreak{}binaryEntropy} & \texttt{\#L56} & Binary entropy $h(x) = \eta(x) + \eta(1 - x)$ \\
+\leandecl{Arxiv261204559.\allowbreak{}IsJointPMF} & \texttt{\#L60} & Finite joint probability mass function predicate \\
+\leandecl{Arxiv261204559.\allowbreak{}shannonEntropy} & \texttt{\#L64} & Natural-log Shannon entropy $H(P)$ \\
+\leandecl{Arxiv261204559.\allowbreak{}mutualInfo} & \texttt{\#L68} & Mutual information $I(c, d)$ \\
+\leandecl{Arxiv261204559.\allowbreak{}condMutualInfo} & \texttt{\#L75} & Conditional mutual information $I(a, b \mid c)$ \\
+\leandecl{Arxiv261204559.\allowbreak{}HasBaseMarginal} & \texttt{\#L83} & Base $(a, b)$-marginal condition on $P$ \\
+\leandecl{Arxiv261204559.\allowbreak{}ingletonTriple} & \texttt{\#L89} & Triple $(I(a, b \mid c), I(a, b \mid d), I(c, d))$ \\
+\leandecl{Arxiv261204559.\allowbreak{}ingletonRegion} & \texttt{\#L98} & Ingleton region $\mathcal{W}(Q) \subseteq \mathbb{R}^3$ \\
+\leandecl{Arxiv261204559.\allowbreak{}scaleTriple} & \texttt{\#L104} & Coordinate scaling $s \cdot (x, y, z)$ \\
+\leandecl{Arxiv261204559.\allowbreak{}iidPairPMF} & \texttt{\#L109} & Product distribution $Q^{\otimes n}$ of $(a^n, b^n)$ \\
+\leandecl{Arxiv261204559.\allowbreak{}stabilizedIngletonRegion} & \texttt{\#L114} & Stabilized region $\mathcal{W}^*(Q)$ \\
+\leandecl{Arxiv261204559.\allowbreak{}lowerEnvelope} & \texttt{\#L121} & Lower envelope $z_Q(x, y)$ \\
+\leandecl{Arxiv261204559.\allowbreak{}stabilizedLowerEnvelope} & \texttt{\#L127} & Stabilized lower envelope $z^*_Q(x, y)$ \\
+\leandecl{Arxiv261204559.\allowbreak{}symErasurePMF} & \texttt{\#L133} & Symmetric binary erasure distribution $Q_p$ \\
+\leandecl{Arxiv261204559.\allowbreak{}symErasureInfo} & \texttt{\#L141} & Mutual information $r_p = I(Q_p)$ \\
+\leandecl{Arxiv261204559.\allowbreak{}halfErasurePMF} & \texttt{\#L146} & Half-erasure distribution $Q_{1/2}$ \\
+\leandecl{Arxiv261204559.\allowbreak{}halfCoordMap} & \texttt{\#L151} & Coordinate bijection $F : [1 / 2, 1] \to [0, \log 2]$ \\
+\leandecl{Arxiv261204559.\allowbreak{}halfCoordInv} & \texttt{\#L155} & Inverse map $F^{-1} : [0, \log 2] \to [1 / 2, 1]$ \\
+\leandecl{Arxiv261204559.\allowbreak{}halfFourAtomPMF} & \texttt{\#L161} & Canonical four-atom distribution $W_{\alpha, \beta}$ \\
+\leandecl{Arxiv261204559.\allowbreak{}halfDualFourAtomPMF} & \texttt{\#L171} & Dual four-atom distribution $W^{\mathrm{dual}}_{\alpha, \beta}$ \\
+\leandecl{Arxiv261204559.\allowbreak{}halfEnvelopeFormula} & \texttt{\#L181} & Explicit envelope $G(\alpha, \beta)$ \\
+\leandecl{Arxiv261204559.\allowbreak{}halfEnvelopeSurface} & \texttt{\#L190} & Cartesian surface $f(x, y) = G(F^{-1}(y), F^{-1}(x))$ \\
+\leandecl{Arxiv261204559.\allowbreak{}IsReducedExtension} & \texttt{\#L197} & Reduced finite extension predicate \\
+\leandecl{Arxiv261204559.\allowbreak{}firstMarginal} & \texttt{\#L215} & First marginal $p_a(a) = \sum_b Q(a, b)$ \\
+\leandecl{Arxiv261204559.\allowbreak{}minPosAtom} & \texttt{\#L219} & Minimum positive atom $\pi_{\min}(p_a)$ \\
+\leandecl{Arxiv261204559.\allowbreak{}IsMutuallyDeterministic} & \texttt{\#L225} & Mutual determinism predicate on $Q$ \\
+\leandecl{Arxiv261204559.\allowbreak{}halfCoordMap\_\allowbreak{}and\_\allowbreak{}surface\_\allowbreak{}geometry} & \texttt{\#L2343} & Theorem~1.1 (bijection, slice convexity, non-convexity) \\
+\leandecl{Arxiv261204559.\allowbreak{}conjecture\_\allowbreak{}two\_\allowbreak{}half\_\allowbreak{}erasure\_\allowbreak{}envelope} & \texttt{\#L6304} & Theorem~1.2 (complete resolution of Conjecture~2) \\
+\leandecl{Arxiv261204559.\allowbreak{}half\_\allowbreak{}erasure\_\allowbreak{}four\_\allowbreak{}atom\_\allowbreak{}uniqueness} & \texttt{\#L6365} & Theorem~1.3 (four-atom rigidity on $\mathcal{D}_0$) \\
+\leandecl{Arxiv261204559.\allowbreak{}half\_\allowbreak{}erasure\_\allowbreak{}ingleton\_\allowbreak{}region\_\allowbreak{}closed\_\allowbreak{}nonconvex} & \texttt{\#L6411} & Theorem~1.4 (exact closed non-convex $\mathcal{W}_{1/2}$) \\
+\leandecl{Arxiv261204559.\allowbreak{}stabilized\_\allowbreak{}half\_\allowbreak{}erasure\_\allowbreak{}and\_\allowbreak{}conjecture\_\allowbreak{}three} & \texttt{\#L7102} & Theorem~1.5 (exact $\mathcal{W}^*_{1/2}$ and Conjecture~3) \\
+\leandecl{Arxiv261204559.\allowbreak{}half\_\allowbreak{}erasure\_\allowbreak{}stabilization\_\allowbreak{}gap\_\allowbreak{}unique\_\allowbreak{}max} & \texttt{\#L7546} & Theorem~1.6 (unique gap maximum and bounds) \\
+\leandecl{Arxiv261204559.\allowbreak{}mutually\_\allowbreak{}deterministic\_\allowbreak{}stabilization\_\allowbreak{}dichotomy} & \texttt{\#L7700} & Theorem~1.7 (Section~9(a) stabilization dichotomy) \\
+\leandecl{Arxiv261204559.\allowbreak{}sym\_\allowbreak{}erasure\_\allowbreak{}low\_\allowbreak{}p\_\allowbreak{}envelope} & \texttt{\#L7787} & Theorem~1.8 (Claim~6 flat envelope for $p \le 1 / 4$) \\
+\leandecl{Arxiv261204559.\allowbreak{}sym\_\allowbreak{}erasure\_\allowbreak{}high\_\allowbreak{}p\_\allowbreak{}non\_\allowbreak{}stabilization} & \texttt{\#L8302} & Theorem~1.9 (Section~9(b) strict non-stabilization) \\
+\end{longtable}
+}
+
+\begin{thebibliography}{99}
+
+\bibitem{CC26}
+Laszlo Csirmaz and Elod~P. Csirmaz, \emph{On the Structure and Geometry of the Ingleton Region for Pairs of Random Variables}, arXiv preprint arXiv:2612.04559v1, December~2, 2026. \url{https://arxiv.org/abs/2612.04559}
+
+\bibitem{GW74}
+R.~M. Gray and A.~D. Wyner, \emph{Source coding for a simple network}, Bell System Tech.\ J.\ \textbf{53} (1974), no.~9, 1681--1721. \url{https://doi.org/10.1002/j.1538-7305.1974.tb02812.x}
+
+\bibitem{Ing71}
+A.~W. Ingleton, \emph{Conditions for representability and transversality of matroids}, in \emph{Th\'eorie des Matro\"{\i}des} (Rencontre Franco-Britannique, Brest, 1970), Lecture Notes in Math., vol.~211, Springer, Berlin, 1971, pp.~62--66. \url{https://doi.org/10.1007/BFb0061075}
+
+\bibitem{MMRV02}
+K.~Makarychev, Y.~Makarychev, A.~Romashchenko, and N.~Vereshchagin, \emph{A new class of non-Shannon-type inequalities for entropies}, Commun.\ Inf.\ Syst.\ \textbf{2} (2002), no.~2, 147--166. \url{https://doi.org/10.4310/CIS.2002.v2.n2.a3}
+
+\bibitem{Mat99}
+F.~Mat\'u\v{s}, \emph{Conditional independences among four random variables III: Final conclusion}, Combin.\ Probab.\ Comput.\ \textbf{8} (1999), no.~3, 269--276. \url{https://doi.org/10.1017/S0963548399003740}
+
+\bibitem{Mat07}
+F.~Mat\'u\v{s}, \emph{Two constructions on limits of entropy functions}, IEEE Trans.\ Inform.\ Theory \textbf{53} (2007), no.~1, 320--330. \url{https://doi.org/10.1109/TIT.2006.887090}
+
+\bibitem{MC16}
+F.~Mat\'u\v{s} and L.~Csirmaz, \emph{Entropy region and convolution}, IEEE Trans.\ Inform.\ Theory \textbf{62} (2016), no.~11, 6007--6018. \url{https://doi.org/10.1109/TIT.2016.2601598}
+
+\bibitem{MR26}
+R.~Matveev and A.~Romashchenko, \emph{Structural properties of entropic vectors and stability of the Ingleton inequality}, Inf.\ Geom.\ \textbf{9} (2026), no.~3, 931--963. \url{https://doi.org/10.1007/s41884-026-00213-7}
+
+\bibitem{PP14}
+V.~M. Prabhakaran and M.~M. Prabhakaran, \emph{Assisted common information with an application to secure two-party sampling}, IEEE Trans.\ Inform.\ Theory \textbf{60} (2014), no.~6, 3413--3434. \url{https://doi.org/10.1109/TIT.2014.2316011}
+
+\bibitem{Sto75}
+K.~B. Stolarsky, \emph{Generalizations of the logarithmic mean}, Math.\ Mag.\ \textbf{48} (1975), no.~2, 87--92. \url{https://doi.org/10.1080/0025570X.1975.11976447}
+
+\bibitem{Stu21}
+M.~Studen\'y, \emph{Conditional independence structures over four discrete random variables revisited: Conditional Ingleton inequalities}, IEEE Trans.\ Inform.\ Theory \textbf{67} (2021), no.~11, 7030--7049. \url{https://doi.org/10.1109/TIT.2021.3104250}
+
+\bibitem{WW75}
+H.~S. Witsenhausen and A.~D. Wyner, \emph{A conditional entropy bound for a pair of discrete random variables}, IEEE Trans.\ Inform.\ Theory \textbf{21} (1975), no.~5, 493--501. \url{https://doi.org/10.1109/TIT.1975.1055437}
+
+\bibitem{Wyn75}
+A.~D. Wyner, \emph{The common information of two dependent random variables}, IEEE Trans.\ Inform.\ Theory \textbf{21} (1975), no.~2, 163--179. \url{https://doi.org/10.1109/TIT.1975.1055346}
+
+\bibitem{ZY97}
+Z.~Zhang and R.~W. Yeung, \emph{A non-Shannon-type conditional inequality of information quantities}, IEEE Trans.\ Inform.\ Theory \textbf{43} (1997), no.~6, 1982--1986. \url{https://doi.org/10.1109/18.641561}
+
+\bibitem{ZY98}
+Z.~Zhang and R.~W. Yeung, \emph{On characterization of entropy function via information inequalities}, IEEE Trans.\ Inform.\ Theory \textbf{44} (1998), no.~4, 1440--1452. \url{https://doi.org/10.1109/18.681320}
+
+\end{thebibliography}
+
+\end{document}

@@ -1,0 +1,21 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Arxiv261204559.halfCoordMap_and_surface_geometry",
+    "Arxiv261204559.conjecture_two_half_erasure_envelope",
+    "Arxiv261204559.half_erasure_four_atom_uniqueness",
+    "Arxiv261204559.half_erasure_ingleton_region_closed_nonconvex",
+    "Arxiv261204559.stabilized_half_erasure_and_conjecture_three",
+    "Arxiv261204559.half_erasure_stabilization_gap_unique_max",
+    "Arxiv261204559.mutually_deterministic_stabilization_dichotomy",
+    "Arxiv261204559.sym_erasure_low_p_envelope",
+    "Arxiv261204559.sym_erasure_high_p_non_stabilization"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}
